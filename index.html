@@ -1,0 +1,3169 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Respawn Zone</title>
+<!-- Public Firebase version: admin hidden, live cloud data -->
+<style>
+    :root{--bg:#07111f;--bg2:#0b2447;--panel:rgba(255,255,255,.08);--panel2:rgba(255,255,255,.045);--border:rgba(255,255,255,.14);--text:#f5f9ff;--muted:#9fb6d0;--cyan:#7cd8ff;--gold:#ffcf57;--green:#79e7ac;--red:#ff8f8f;--bronze:#d89861;--silver:#dce2ea;--radius:22px}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,Arial,sans-serif;color:var(--text);background:radial-gradient(circle at top left,rgba(124,216,255,.16),transparent 32%),radial-gradient(circle at bottom right,rgba(255,207,87,.11),transparent 30%),linear-gradient(135deg,var(--bg),var(--bg2));background-size:cover;background-position:center;background-attachment:fixed;padding:24px}.app{max-width:1360px;margin:0 auto}header{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:14px}.brand-logo{width:64px;height:64px;border-radius:18px;object-fit:cover;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);box-shadow:0 14px 40px rgba(0,0,0,.28)}.brand-logo.hidden{display:none}.move-up{color:var(--green);font-weight:950}.move-down{color:var(--red);font-weight:950}.move-same{color:var(--muted);font-weight:950}h1{margin:0;font-size:clamp(2rem,5vw,4rem);letter-spacing:-.06em}h2,h3{letter-spacing:-.03em}.subtitle,.note,.small{color:var(--muted)}
+.tile-sub{font-size:1.08rem;font-weight:800;color:rgba(245,249,255,.88);margin-top:2px;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pill{border:1px solid var(--border);background:var(--panel);border-radius:999px;padding:10px 14px;color:var(--cyan);font-weight:800;white-space:nowrap}.tabs,.subtabs,.actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}button,.tab{border:1px solid var(--border);background:rgba(255,255,255,.07);color:var(--text);border-radius:999px;padding:10px 15px;font-weight:850;cursor:pointer}button:hover,.tab:hover{background:rgba(255,255,255,.12)}.tab.active,.subtab.active{background:linear-gradient(90deg,rgba(124,216,255,.25),rgba(255,207,87,.16))}.danger{color:var(--red)}.view,.subview{display:none}.view.active,.subview.active{display:block}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:0 24px 70px rgba(0,0,0,.25);backdrop-filter:blur(14px)}
+.index-card{min-height:150px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
+.index-card:hover{background:rgba(255,255,255,.10)}
+.index-card .value{font-size:2.15rem}
+.index-card .tile-sub{font-size:1.05rem;font-weight:850;color:rgba(245,249,255,.9);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-12{grid-column:span 12}.section-title{margin:0 0 14px;font-size:1.25rem}.label{color:var(--muted);font-size:.84rem;margin-bottom:6px}.value{font-size:2rem;font-weight:950;letter-spacing:-.05em}.cyan{color:var(--cyan)}.gold{color:var(--gold)}.green{color:var(--green)}.red{color:var(--red)}.bronze{color:var(--bronze)}.silver{color:var(--silver)}.platinum{color:#7cd8ff}.rarity-wrap{display:inline-flex;flex-direction:column;align-items:center;gap:4px}.rarity-bar{width:58px;height:6px;border-radius:999px;background:var(--red);box-shadow:0 0 10px rgba(255,255,255,.08)}.rarity-bar.tier1{background:#c084fc}.rarity-bar.tier2{background:var(--green)}.rarity-bar.tier3{background:var(--gold)}.rarity-bar.tier4{background:#ffb347}.rarity-bar.tier5{background:var(--red)}table{width:100%;border-collapse:collapse}th,td{padding:12px 10px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;vertical-align:middle}.center{text-align:center!important}th{color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em}.rank{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.1);font-weight:950}.player-line{display:flex;align-items:center;gap:10px}.avatar,.flag{width:42px;height:42px;border-radius:14px;object-fit:cover;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08)}.flag{width:32px;height:24px;border-radius:7px}.avatar.large{width:112px;height:112px;border-radius:28px}.psn{font-weight:900}.link-button{padding:0;border:0;background:transparent;color:var(--text);border-radius:0;font:inherit;font-weight:900}input,select{padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:white;outline:none;width:100%}select option{background:#0b1830;color:#f5f9ff}.search{width:100%;padding:13px 15px;margin-bottom:14px;border-radius:15px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:white;outline:none;font-size:1rem}.form-grid,.mini-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.members-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.member-card,.mini-card{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);border-radius:18px;padding:14px}.member-card{cursor:pointer}.member-card:hover{background:rgba(255,255,255,.09)}canvas{width:100%;background:rgba(255,255,255,.025);border-radius:14px}.bg-preview{height:180px;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);background-size:cover;background-position:center;margin-top:12px}.chart-tooltip{position:fixed;display:none;z-index:9999;background:rgba(7,17,31,.96);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:9px 11px;color:#f5f9ff;font-size:.82rem;box-shadow:0 12px 30px rgba(0,0,0,.35);pointer-events:none;max-width:240px}.chart-tooltip strong{display:block;color:#7cd8ff;margin-bottom:3px}.chart-tooltip .muted{color:#9fb6d0}dialog::backdrop{background:rgba(0,0,0,.55)}@media(max-width:1000px){.span-3,.span-4{grid-column:span 12}.members-grid,.mini-grid,.form-grid{grid-template-columns:1fr}header{flex-direction:column;align-items:flex-start}body{padding:14px}}
+  
+/* Penalty rules modal */
+.hall-title-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.rules-btn{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:var(--text);border-radius:999px;padding:9px 13px;font-weight:850;cursor:pointer}
+.rules-btn:hover{background:rgba(255,255,255,.13)}
+.rules-modal{position:fixed;inset:0;background:rgba(0,0,0,.68);display:flex;align-items:center;justify-content:center;z-index:99999;padding:18px}
+.rules-modal.hidden{display:none}
+.rules-box{width:min(920px,96vw);max-height:90vh;overflow:auto;background:#0b1830;border:1px solid rgba(255,255,255,.18);border-radius:22px;color:var(--text);box-shadow:0 30px 90px rgba(0,0,0,.55)}
+.rules-header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 22px;border-bottom:1px solid rgba(255,255,255,.1);position:sticky;top:0;background:#0b1830;z-index:2}
+.rules-header h2{margin:0}
+.close-rules{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:var(--muted);border-radius:999px;width:38px;height:38px;padding:0;font-size:18px}
+.close-rules:hover{color:var(--text);background:rgba(255,255,255,.12)}
+.rules-content{padding:22px}
+.rules-content h3{margin:18px 0 8px}
+.rules-content p,.rules-content li{color:var(--muted);line-height:1.55}
+.rules-content ul{padding-left:20px}
+.rules-content hr{border:0;border-top:1px solid rgba(255,255,255,.1);margin:22px 0}
+.rules-table{width:100%;border-collapse:collapse;margin:14px 0;overflow:hidden;border-radius:14px}
+.rules-table th,.rules-table td{border-bottom:1px solid rgba(255,255,255,.08);padding:12px 10px;text-align:center}
+.rules-table th{color:var(--muted);background:rgba(255,255,255,.06);text-transform:uppercase;font-size:.75rem;letter-spacing:.08em}
+.rules-callout{border:1px solid rgba(124,216,255,.18);background:rgba(124,216,255,.07);border-radius:16px;padding:14px;margin:12px 0}
+@media(max-width:700px){.rules-box{max-height:92vh}.rules-content{padding:16px}.rules-table th,.rules-table td{padding:10px 6px;font-size:.85rem}}
+
+
+.vault-tile-stat{
+  margin-top:12px;
+  font-size:1.15rem;
+  font-weight:950;
+  line-height:1.2;
+  color:var(--text);
+}
+#vaultStatsView .vault-stats-header{
+  max-width:100%;
+  margin-bottom:18px;
+}
+#vaultStatsView table th,
+#vaultStatsView table td{
+  vertical-align:middle;
+}
+
+
+#adminMembersList .actions{
+  flex-wrap:nowrap;
+  gap:8px;
+}
+#adminMembersList .actions button{
+  padding:8px 11px;
+  font-size:.82rem;
+  white-space:nowrap;
+}
+#adminMembersList .member-card{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+@media(max-width:700px){
+  #adminMembersList .actions{
+    flex-wrap:wrap;
+  }
+}
+
+
+/* Mobile desktop-scale mode */
+@media(max-width:700px){
+  html,
+  body{
+    overflow-x:hidden!important;
+    width:100%;
+    max-width:100%;
+  }
+
+  body{
+    padding:0!important;
+    margin:0!important;
+  }
+
+  .app{
+    width:175%;
+    transform:scale(0.57);
+    transform-origin:top left;
+    margin-bottom:-52%;
+    min-width:0!important;
+    max-width:none!important;
+  }
+
+  .view,
+  .subview,
+  .grid,
+  .card{
+    min-width:0!important;
+  }
+}
+
+@media(max-width:420px){
+  .app{
+    width:185%;
+    transform:scale(0.53);
+    margin-bottom:-62%;
+  }
+}
+
+
+/* Main leaderboard compact mobile table fix */
+@media(max-width:700px){
+
+  #leaderboardView .card,
+  #sinceLastUpdateView .card{
+    overflow:hidden;
+  }
+
+  #leaderboardView div[style*="overflow-x:auto"],
+  #sinceLastUpdateView div[style*="overflow-x:auto"]{
+    overflow-x:hidden!important;
+    max-width:100%;
+  }
+
+  #leaderboardView table,
+  #sinceLastUpdateView table{
+    min-width:0!important;
+    width:100%!important;
+    table-layout:fixed!important;
+  }
+
+  #leaderboardView th,
+  #leaderboardView td,
+  #sinceLastUpdateView th,
+  #sinceLastUpdateView td{
+    font-size:.62rem;
+    padding:5px 2px;
+    white-space:normal;
+    word-break:normal;
+    overflow-wrap:normal;
+    line-height:1.15;
+  }
+
+  #leaderboardView th,
+  #sinceLastUpdateView th{
+    letter-spacing:.03em;
+  }
+
+  #leaderboardView th:nth-child(1),
+  #leaderboardView td:nth-child(1){
+    width:7%;
+  }
+
+  #leaderboardView th:nth-child(2),
+  #leaderboardView td:nth-child(2){
+    width:22%;
+  }
+
+  #leaderboardView th:nth-child(3),
+  #leaderboardView td:nth-child(3),
+  #leaderboardView th:nth-child(4),
+  #leaderboardView td:nth-child(4),
+  #leaderboardView th:nth-child(5),
+  #leaderboardView td:nth-child(5),
+  #leaderboardView th:nth-child(6),
+  #leaderboardView td:nth-child(6){
+    width:7%;
+  }
+
+  #leaderboardView th:nth-child(7),
+  #leaderboardView td:nth-child(7){
+    width:10%;
+  }
+
+  #leaderboardView th:nth-child(8),
+  #leaderboardView td:nth-child(8){
+    width:17%;
+  }
+
+  #leaderboardView th:nth-child(9),
+  #leaderboardView td:nth-child(9){
+    width:8%;
+  }
+
+  #leaderboardView th:nth-child(10),
+  #leaderboardView td:nth-child(10){
+    width:8%;
+  }
+
+  #leaderboardView .player-line,
+  #sinceLastUpdateView .player-line{
+    gap:3px;
+    min-width:0;
+  }
+
+  #leaderboardView .player-line .avatar,
+  #sinceLastUpdateView .player-line .avatar{
+    width:18px;
+    height:18px;
+    border-radius:6px;
+  }
+
+  #leaderboardView .player-line .flag,
+  #sinceLastUpdateView .player-line .flag{
+    display:none;
+  }
+
+  #leaderboardView .link-button,
+  #sinceLastUpdateView .link-button{
+    font-size:.62rem;
+    line-height:1.05;
+    white-space:normal;
+    overflow-wrap:normal;
+    word-break:normal;
+  }
+
+  #leaderboardView .rank,
+  #sinceLastUpdateView .rank{
+    width:18px;
+    height:18px;
+    border-radius:6px;
+    font-size:.58rem;
+  }
+
+  #leaderboardView .small,
+  #sinceLastUpdateView .small{
+    font-size:.55rem;
+  }
+
+  #leaderboardView .rarity-wrap{
+    transform:scale(.72);
+    transform-origin:center;
+    min-width:44px;
+  }
+
+  #leaderboardView .rarity-bar{
+    width:44px;
+    height:5px;
+  }
+
+  #leaderboardView td:nth-child(8) > div{
+    gap:1px!important;
+  }
+
+  #leaderboardView td:nth-child(8) > div > div{
+    min-width:38px!important;
+  }
+
+  #sinceLastUpdateView th:nth-child(1),
+  #sinceLastUpdateView td:nth-child(1){
+    width:6%;
+  }
+
+  #sinceLastUpdateView th:nth-child(2),
+  #sinceLastUpdateView td:nth-child(2){
+    width:18%;
+  }
+
+  #sinceLastUpdateView th:nth-child(3),
+  #sinceLastUpdateView td:nth-child(3),
+  #sinceLastUpdateView th:nth-child(4),
+  #sinceLastUpdateView td:nth-child(4),
+  #sinceLastUpdateView th:nth-child(5),
+  #sinceLastUpdateView td:nth-child(5),
+  #sinceLastUpdateView th:nth-child(6),
+  #sinceLastUpdateView td:nth-child(6){
+    width:6%;
+  }
+
+  #sinceLastUpdateView th:nth-child(7),
+  #sinceLastUpdateView td:nth-child(7),
+  #sinceLastUpdateView th:nth-child(8),
+  #sinceLastUpdateView td:nth-child(8){
+    width:8%;
+  }
+
+  #sinceLastUpdateView th:nth-child(9),
+  #sinceLastUpdateView td:nth-child(9){
+    width:10%;
+  }
+
+  #sinceLastUpdateView th:nth-child(10),
+  #sinceLastUpdateView td:nth-child(10),
+  #sinceLastUpdateView th:nth-child(11),
+  #sinceLastUpdateView td:nth-child(11){
+    width:7%;
+  }
+
+  #sinceLastUpdateView th:nth-child(12),
+  #sinceLastUpdateView td:nth-child(12){
+    display:none;
+  }
+}
+
+
+/* PSN Profile Leaderboard compact mobile table fix */
+@media(max-width:700px){
+
+  #lifetimeView .card{
+    overflow:hidden;
+  }
+
+  #lifetimeView div[style*="overflow-x:auto"]{
+    overflow-x:hidden!important;
+    max-width:100%;
+  }
+
+  #lifetimeView table{
+    min-width:0!important;
+    width:100%!important;
+    table-layout:fixed!important;
+  }
+
+  #lifetimeView th,
+  #lifetimeView td{
+    font-size:.62rem;
+    padding:5px 2px;
+    white-space:normal;
+    word-break:normal;
+    overflow-wrap:normal;
+    line-height:1.15;
+  }
+
+  #lifetimeView th{
+    letter-spacing:.03em;
+  }
+
+  #lifetimeView th:nth-child(1),
+  #lifetimeView td:nth-child(1){
+    width:7%;
+  }
+
+  #lifetimeView th:nth-child(2),
+  #lifetimeView td:nth-child(2){
+    width:23%;
+  }
+
+  #lifetimeView th:nth-child(3),
+  #lifetimeView td:nth-child(3),
+  #lifetimeView th:nth-child(4),
+  #lifetimeView td:nth-child(4),
+  #lifetimeView th:nth-child(5),
+  #lifetimeView td:nth-child(5),
+  #lifetimeView th:nth-child(6),
+  #lifetimeView td:nth-child(6){
+    width:7%;
+  }
+
+  #lifetimeView th:nth-child(7),
+  #lifetimeView td:nth-child(7){
+    width:12%;
+  }
+
+  #lifetimeView th:nth-child(8),
+  #lifetimeView td:nth-child(8){
+    width:12%;
+  }
+
+  #lifetimeView th:nth-child(9),
+  #lifetimeView td:nth-child(9){
+    width:18%;
+  }
+
+  #lifetimeView .player-line{
+    gap:3px;
+    min-width:0;
+  }
+
+  #lifetimeView .player-line .avatar{
+    width:18px;
+    height:18px;
+    border-radius:6px;
+  }
+
+  #lifetimeView .player-line .flag{
+    display:none;
+  }
+
+  #lifetimeView .link-button{
+    font-size:.62rem;
+    line-height:1.05;
+    white-space:normal;
+    word-break:normal;
+  }
+
+  #lifetimeView .rank{
+    width:18px;
+    height:18px;
+    border-radius:6px;
+    font-size:.58rem;
+  }
+
+  #lifetimeView .rarity-wrap{
+    transform:scale(.72);
+    transform-origin:center;
+    min-width:44px;
+  }
+
+  #lifetimeView .rarity-bar{
+    width:44px;
+    height:5px;
+  }
+}
+
+
+/* Public Firebase version: Admin Panel hidden from navigation */
+.public-hidden-admin{
+  display:none!important;
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><img alt="Respawn Zone logo" class="brand-logo hidden" id="appLogo"/><div><h1>Respawn Zone</h1><div class="subtitle" id="appSubtitle">For trophy hunters who can take a joke.</div><div class="note" id="publicFirebaseStatus" style="margin-top:4px"></div></div></div><div class="pill" id="latestUpdatePill">No updates yet</div></header>
+<nav class="tabs"><button class="tab active" onclick="showView('leaderboardView',this)">Respawn Leaderboard</button><button class="tab" onclick="showView('membersView',this)">Members</button><button class="tab" onclick="openRecordsPlatinumVault()">Records</button><button class="tab public-hidden-admin" onclick="showView('adminView',this)">Admin Panel</button></nav>
+
+<section id="hallStatsView" class="view">
+  <div class="grid">
+    <div class="card span-12">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <h2 class="section-title" id="hallStatsTitle" style="margin:0">Hall of Shame Stats</h2>
+          <div class="note" id="hallStatsNote" style="margin-top:8px">Detailed penalty statistics.</div>
+        </div>
+        <button class="ghost" onclick="showView('listsView',[...document.querySelectorAll('.tab')].find(t=>t.textContent.trim()==='Records'));showSubView('penaltyListView')">Back to Hall of Shame</button>
+      </div>
+
+      <div style="overflow-x:auto;margin-top:18px">
+        <table>
+          <thead id="hallStatsHead"></thead>
+          <tbody id="hallStatsRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="view active" id="leaderboardView"><div class="grid"><div class="card span-3" onclick="goToCommunityRarity()" style="cursor:pointer"><div class="label">💎 Platinum Rarity Overall</div><div class="value" id="communityRarity">0%</div><div class="tile-sub" id="communityRarityOwner">Overall · Active</div><div class="note" id="communityRarityNote">Selected Scope</div></div><div class="card span-3" onclick="goToSinceLastUpdateRankings()" style="cursor:pointer"><div class="label">📈 Trophies Since Last Update</div><div id="weeklyGrinderProfile" style="margin-top:10px"></div><div class="vault-tile-stat green" id="weeklyGrinder">-</div><div class="note" id="weeklyGrinderNote">-</div></div><div class="card span-3" onclick="goToRareHunterDetails()" style="cursor:pointer"><div class="label">💎 Rare Hunter</div><div id="underdogProfile" style="margin-top:10px"></div><div class="vault-tile-stat gold" id="underdog">-</div><div class="note" id="underdogNote">Last 90 Days</div></div><div class="card span-3" onclick="goToLastPlatinumMember()" style="cursor:pointer"><div class="label">🏆 Last Platinum</div><div id="lastPlatinumProfile" style="margin-top:10px"></div><div class="vault-tile-stat" id="communityPerDay">-</div><div class="note" id="rankChangeNote">-</div></div><div class="card span-12">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+<h2 class="section-title" style="margin:0">Respawn Zone Leaderboard</h2>
+<button class="ghost" onclick="showView('lifetimeView')" style="padding:7px 12px;font-size:.78rem;opacity:.82">
+    PSN Profile Leaderboard
+  </button>
+</div>
+<div class="form-grid" style="grid-template-columns:220px 220px 220px;margin-bottom:14px"><div><div class="label">Scope</div><select id="leaderboardScope" onchange="this.dataset.userPicked='true';renderAll()"><option value="overall">Overall</option></select></div><div><div class="label">Show</div><select id="leaderboardStatus" onchange="renderAll()"><option value="active">Active Members</option><option value="all">All Members</option></select></div><div><div class="label">Sort By</div><select id="leaderboardSort" onchange="renderAll()"><option value="score">Score</option><option value="trophiesPerDay">Most trophies / day</option><option value="avgRarity">Average platinum rarity</option></select></div></div><div style="overflow-x:auto"><table><thead id="leaderboardHead"></thead><tbody id="leaderboardBody"></tbody></table></div></div></div></section>
+<section class="view" id="lifetimeView"><div class="grid"><div class="card span-12"><h2 class="section-title">PSN Profile Leaderboard</h2><div class="note">This leaderboard reflects your PlayStation profile stats exactly as they appear on PSNProfiles. No penalties, edits, or Respawn Zone adjustments are applied. This is separate from the Respawn Zone leaderboard system.</div><div class="form-grid" style="grid-template-columns:220px 220px;margin:14px 0"><div><div class="label">Show</div><select id="lifetimeStatus" onchange="renderAll()"><option selected="" value="all">All Members</option><option value="active">Active Members</option></select></div><div><div class="label">Sort By</div><select id="lifetimeSort" onchange="renderAll()"><option value="score">Score</option><option value="total">Total Trophies</option><option value="last5">Last 5 Avg Rarity</option><option value="platinum">Platinums</option><option value="gold">Gold</option><option value="silver">Silver</option><option value="bronze">Bronze</option></select></div></div><div style="overflow-x:auto"><table><thead><tr><th>Rank</th><th>Member</th><th>Bronze</th><th>Silver</th><th>Gold</th><th>Plat</th><th>Total</th><th>Score</th><th>Last 5 Avg</th></tr></thead><tbody id="lifetimeBoardRows"></tbody></table></div></div></div></section>
+<section class="view" id="communityRarityView"><div class="grid"><div class="card span-12"><h2 class="section-title">Community Rarity Graph</h2><div class="note">All community platinums. Use the scope selector to view overall, recent days, recent platinums, or a specific year.</div><div class="form-grid" style="grid-template-columns:220px 220px;margin:14px 0"><div><div class="label">Scope</div><select id="communityRarityScope" onchange="drawCommunityRarityChart();drawCompareRarityChart()"><option value="overall">Overall</option></select></div><div><div class="label">Show</div><select id="communityRarityStatus" onchange="drawCommunityRarityChart();drawCompareRarityChart()"><option value="active">Active Members</option><option value="all">All Members</option></select></div></div><canvas height="280" id="communityRarityChart"></canvas>
+<div class="note">Blue = platinums. Green = running average. Yellow &lt; 0.3%. Red &gt; 90%. Hover dots for game/player/rarity.</div>
+<hr style="border:0;border-top:1px solid rgba(255,255,255,.1);margin:24px 0"/>
+<h2 class="section-title">Compare Player Rarity</h2>
+<div class="note">Compare running average platinum rarity between selected players. Lower is better.</div>
+<div class="form-grid" style="grid-template-columns:220px repeat(4,220px);margin:14px 0">
+<div><div class="label">Scope</div><select id="compareRarityScope" onchange="drawCompareRarityChart()"><option value="overall">Overall</option></select></div>
+<div><div class="label">Player 1</div><select id="compareRarityMember1" onchange="drawCompareRarityChart()"><option value="">None</option></select></div>
+<div><div class="label">Player 2</div><select id="compareRarityMember2" onchange="drawCompareRarityChart()"><option value="">None</option></select></div>
+<div><div class="label">Player 3</div><select id="compareRarityMember3" onchange="drawCompareRarityChart()"><option value="">None</option></select></div>
+<div><div class="label">Player 4</div><select id="compareRarityMember4" onchange="drawCompareRarityChart()"><option value="">None</option></select></div>
+</div>
+<canvas height="300" id="compareRarityChart"></canvas>
+<div class="note">Each line shows that player’s running average platinum rarity for the selected scope.</div>
+</div></div></section>
+<section class="view" id="rareHunterView"><div class="grid"><div class="card span-12"><h2 class="section-title">Rare Hunter Rankings · Last 90 Days</h2><div class="note" id="rareHunterSummary">No rare hunter data yet.</div><canvas height="260" id="rareHunterChart" style="margin-top:16px"></canvas><h3 style="margin-top:22px">Rankings</h3><div style="overflow-x:auto"><table><thead><tr><th>Rank</th><th>Player</th><th>Avg Rarity</th><th>Platinums</th><th>Details</th></tr></thead><tbody id="rareHunterRows"></tbody></table></div></div></div>
+</section>
+<section class="view" id="sinceLastUpdateView"><div class="grid"><div class="card span-12"><h2 class="section-title" id="activityRankingsTitle">Trophies Since Last Update</h2><div class="note" id="sinceLastUpdateSummary">No update data yet.</div><div class="form-grid" style="grid-template-columns:220px 220px;margin:14px 0">
+<div><div class="label">Period</div><select id="activityPeriod" onchange="renderSinceLastUpdateRankings()"><option value="weekly">Since Last Update</option><option value="last90">Last 90 Days</option></select></div>
+<div><div class="label">Sort By</div><select id="activitySort" onchange="renderSinceLastUpdateRankings()"><option value="score">Score</option><option value="gain">Total Trophies</option><option value="perDay">Trophies / Day</option><option value="avgRarity">Avg Platinum Rarity</option><option value="platinum">Platinums</option><option value="gold">Gold</option><option value="silver">Silver</option><option value="bronze">Bronze</option></select></div>
+</div><div style="overflow-x:auto;margin-top:16px"><table><thead><tr><th>Rank</th><th>Member</th><th>Bronze</th><th>Silver</th><th>Gold</th><th>Plat</th><th>Total</th><th>Score</th><th>Avg</th><th>/Day</th><th>Pen.</th><th>Range</th></tr></thead><tbody id="sinceLastUpdateRows"></tbody></table></div></div></div></section>
+<section class="view" id="membersView"><div class="grid"><div class="card span-12"><h2 class="section-title">Members</h2><input class="search" id="memberSearch" oninput="renderMembers()" placeholder="Search PSN ID or country..."/><div class="members-grid" id="membersGrid"></div></div><div class="card span-12" id="memberProfilePanel"><div class="note">Select a member to view their profile.</div></div></div></section>
+<section class="view" id="listsView">
+<div class="grid">
+<div class="card span-12">
+<div class="subtabs">
+<button class="subtab active" onclick="showSubView('platinumListView',this);setLatestRecordSearch('platinum');renderLists()">Platinum Vault</button>
+<button class="subtab" onclick="showSubView('penaltyListView',this);setLatestRecordSearch('shame');renderLists()">Hall of Shame</button>
+</div>
+<div class="subview active" id="platinumListView">
+<div class="hall-title-row">
+<h2 class="section-title" style="margin:0">Platinum Vault</h2>
+<button class="rules-btn" onclick="openPenaltyRules()">⚖️ Penalty Rules</button>
+</div>
+
+
+<div class="mini-grid" id="platinumVaultTiles" style="margin-top:18px">
+
+  <div class="mini-card" style="cursor:pointer" onclick="openRareBoard('rarestPlat')">
+    <div class="label">🧊 Newest 0.1% Platinum</div>
+    <div id="vaultRarestPlat" style="margin-top:10px"></div>
+  </div>
+
+  <div class="mini-card" style="cursor:pointer" onclick="openRareBoard('90days')">
+    <div class="label">🏆 Most Platinums - Last 90 Days</div>
+    <div id="vaultMostPlats90" style="margin-top:10px"></div>
+  </div>
+
+  <div class="mini-card" style="cursor:pointer" onclick="openRareBoard('rareOverall')">
+    <div class="label">💎 Most Rare Platinums &lt;1% (Overall)</div>
+    <div id="vaultRareOverall" style="margin-top:10px"></div>
+  </div>
+
+  <div class="mini-card" style="cursor:pointer" onclick="openRareBoard('rare90')">
+    <div class="label">👑 Most Rare Platinums &lt;1% (Last 90 days)</div>
+    <div id="vaultRare90" style="margin-top:10px"></div>
+  </div>
+
+</div>
+
+<h3 style="margin-top:22px">Filters</h3>
+
+<div class="form-grid">
+
+<div>
+<div class="label">Year</div>
+<select id="platinumFilterYear" onchange="renderLists()"><option value="all">All Years</option></select>
+</div>
+<div>
+<div class="label">Sort</div>
+<select id="platinumFilterSort" onchange="renderLists()">
+<option value="newest">Newest First</option>
+<option value="oldest">Oldest First</option>
+<option value="rarityLow">Lowest Rarity</option>
+<option value="rarityHigh">Highest Rarity</option>
+</select>
+</div>
+<div>
+<div class="label">Search player or game</div>
+<input id="platinumSearch" oninput="renderLists()" placeholder="Game or player..."/>
+</div>
+</div>
+<div style="overflow-x:auto;margin-top:16px">
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Date</th>
+<th>Game</th>
+<th>Rarity</th>
+<th>Penalty</th>
+</tr>
+</thead>
+<tbody id="platinumListRows"></tbody>
+</table>
+</div>
+</div>
+<div class="subview" id="penaltyListView">
+<div class="hall-title-row">
+<h2 class="section-title" style="margin:0">Hall of Shame</h2>
+<button class="rules-btn" onclick="openPenaltyRules()">⚖️ Penalty Rules</button>
+</div>
+
+
+<div class="mini-grid" id="hallOfShameTiles" style="margin-top:18px">
+
+  <div class="mini-card" style="cursor:pointer" onclick="openHallBoard('newest')">
+    <div class="label">⚠️ Newest Hall of Shame Entry</div>
+    <div id="shameNewestEntry" style="margin-top:10px"></div>
+  </div>
+
+  <div class="mini-card" style="cursor:pointer" onclick="openHallBoard('entries90')">
+    <div class="label">💀 Most Entries - Last 90 Days</div>
+    <div id="shameMost90" style="margin-top:10px"></div>
+  </div>
+
+  <div class="mini-card" style="cursor:pointer" onclick="openHallBoard('entriesOverall')">
+    <div class="label">☠️ Most Entries (Overall)</div>
+    <div id="shameMostOverall" style="margin-top:10px"></div>
+  </div>
+
+  <div class="mini-card" style="cursor:pointer" onclick="openHallBoard('pointsOverall')">
+    <div class="label">🤡 Most Penalty Points</div>
+    <div id="shameMostPoints" style="margin-top:10px"></div>
+  </div>
+
+</div>
+<h3 style="margin-top:22px">Filters</h3>
+<div class="form-grid">
+
+<div>
+<div class="label">Year</div>
+<select id="shameFilterYear" onchange="renderLists()"><option value="all">All Years</option></select>
+</div>
+<div>
+<div class="label">Type</div>
+<select id="shameFilterType" onchange="renderLists()">
+<option value="all">All Types</option>
+<option>Shovelware</option>
+<option>Autopop</option>
+<option>Semi-Autopop</option>
+<option>Stack/Duplicate</option>
+<option>Other</option>
+</select>
+</div>
+<div>
+<div class="label">Sort</div>
+<select id="shameFilterSort" onchange="renderLists()">
+<option value="newest">Newest First</option>
+<option value="oldest">Oldest First</option>
+<option value="pointsHigh">Most Points</option>
+<option value="pointsLow">Least Points</option>
+</select>
+</div>
+<div>
+<div class="label">Search player or game</div>
+<input id="shameSearch" oninput="renderLists()" placeholder="Game or player..."/>
+</div>
+</div>
+<div style="overflow-x:auto;margin-top:16px">
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Date</th>
+<th>Rarity</th>
+<th>Points</th>
+<th>Type</th>
+<th>Game</th>
+</tr>
+</thead>
+<tbody id="penaltyListRows"></tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</section><section class="view" id="vaultStatsView">
+<div class="grid">
+<div class="card span-12">
+<div class="vault-stats-header" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+<div>
+<h2 class="section-title" id="vaultStatsTitle" style="margin:0">Platinum Vault Stats</h2>
+<div class="note" id="vaultStatsNote" style="margin-top:8px">Detailed platinum statistics.</div>
+</div>
+<button class="ghost" onclick="showView('listsView',[...document.querySelectorAll('.tab')].find(t=&gt;t.textContent.trim()==='Records'))">Back to Records</button>
+</div>
+<div style="overflow-x:auto;margin-top:18px">
+<table>
+<thead id="vaultStatsHead"></thead>
+<tbody id="vaultStatsRows"></tbody>
+</table>
+</div>
+</div>
+</div>
+</section><section class="view" id="adminView">
+<div class="subtabs">
+<button class="subtab active" onclick="showSubView('adminMembersSubView',this)">Members</button>
+<button class="subtab" onclick="showSubView('adminPlatinumSubView',this)">Add Platinum</button>
+<button class="subtab" onclick="showSubView('adminWeeklySubView',this)">Weekly Update</button>
+<button class="subtab" onclick="showSubView('adminBaselinesSubView',this)">Year Baselines</button>
+<button class="subtab" onclick="showSubView('adminBackupSubView',this)">Backup</button>
+</div>
+<div class="subview active" id="adminMembersSubView">
+<div class="grid">
+<div class="card span-12">
+<h2 class="section-title">Admin · Members</h2>
+<div class="note">Add, edit, restore or remove members.</div>
+<div class="actions" style="margin-top:14px">
+<button onclick="openMemberForm()">Add New Profile</button>
+</div>
+<input class="search" id="adminMemberSearch" oninput="renderAdminMembers()" placeholder="Search member..." style="margin-top:14px"/>
+<div class="members-grid" id="adminMembersList" style="margin-top:16px"></div>
+</div>
+</div>
+</div>
+<div class="subview" id="adminPlatinumSubView">
+<div class="grid">
+<div class="card span-12">
+<h2 class="section-title">Admin · Add Platinum</h2>
+<div class="note">Add, edit, delete and reorder platinum entries.</div>
+<div id="adminPlatinumFormMount"><div class="form-grid" style="margin-top:14px"><div><div class="label">Member</div><select id="platinumMember"></select></div><div><div class="label">Date</div><input id="platinumDate" type="date"/></div><div><div class="label">Game Name</div><input id="platinumGame"/></div><div><div class="label">Rarity %</div><input id="platinumRarity" step="0.01" type="number"/></div><div><div class="label">Penalty Type</div><select id="platinumPenaltyType"><option>None</option><option>Shovelware</option><option>Autopop</option><option>Semi-Autopop</option><option>Stack/Duplicate</option><option>Other</option></select></div><div><div class="label">Penalty Points</div><input id="platinumPenaltyPoints" type="number" value="0"/></div></div><div class="actions"><button onclick="addPlatinum()">Add Platinum</button></div><div class="note" id="platinumMessage"></div></div>
+<div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-top:22px">
+  <div>
+    <h3 style="margin:0">Recent Platinum Entries</h3>
+    <div class="note">Admin-only edit, delete and same-day order controls.</div>
+  </div>
+  <div style="min-width:260px">
+    <div class="label">Search player or game</div>
+    <input id="adminPlatSearch" placeholder="Search..." oninput="renderAdminPlatinums()">
+  </div>
+</div>
+<div style="overflow-x:auto;margin-top:12px">
+<table>
+<thead><tr><th>Member</th><th>Date</th><th>Game</th><th>Rarity</th><th>Penalty</th></tr></thead>
+<tbody id="adminPlatinumRows"></tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="subview" id="adminWeeklySubView">
+<div class="grid">
+<div class="card span-12">
+<h2 class="section-title">Admin · Weekly Update</h2>
+<div class="note">Enter current total trophies. Choose an old date to edit it, or use Recent Weekly Updates.</div>
+<div id="adminWeeklyMount"></div>
+</div>
+</div>
+</div>
+<div class="subview" id="adminBaselinesSubView">
+<div class="grid">
+<div class="card span-12">
+<h2 class="section-title">Admin · Year Baselines</h2>
+<div class="note">Set each active member's starting totals for a year.</div>
+<div id="adminBaselinesMount"></div>
+</div>
+</div>
+</div>
+<div class="subview" id="adminBackupSubView">
+<div class="grid">
+<div class="card span-12">
+<h2 class="section-title">Admin · Backup</h2>
+<div class="note">Export, import or reset local data.</div>
+<div id="adminBackupMount"><div class="card"><div class="note">Data saves offline in this browser. Export backups often.</div><div class="actions">
+<button onclick="exportBackup()">Export Backup</button>
+<button onclick="document.getElementById('importFile').click()">Import Backup</button>
+<button onclick="saveDataToFirebase()">Save Data to Firebase</button>
+<button onclick="loadDataFromFirebase()">Load Data from Firebase</button>
+<button class="danger" onclick="resetAllData()">Reset Empty App</button>
+</div>
+<div class="note" id="firebaseSyncMessage"></div><input accept="application/json" id="importFile" onchange="importBackup(event)" style="display:none" type="file"/><h3>Site Slogan</h3>
+<div class="note">Change the text shown under the Respawn Zone logo/title.</div>
+<div class="form-grid" style="grid-template-columns:1fr">
+  <div>
+    <div class="label">Slogan</div>
+    <input id="subtitleText" placeholder="For trophy hunters who can take a joke.">
+  </div>
+</div>
+<div class="actions">
+  <button onclick="saveSubtitle()">Save Slogan</button>
+</div>
+<div class="note" id="subtitleMessage"></div>
+<h3>Logo</h3><div class="note">Upload a small logo for the app header. This is saved in the backup.</div><div class="actions"><button onclick="document.getElementById('logoFile').click()">Upload Logo</button><button class="danger" onclick="clearLogo()">Remove Logo</button></div><input accept="image/*" id="logoFile" onchange="uploadLogo(event)" style="display:none" type="file"/><div class="note" id="logoMessage"></div><h3>Background Image Link</h3><div class="note">Paste a direct image link. Some sites block local HTML apps, so use an image host that allows direct links.</div><div class="form-grid" style="grid-template-columns:1fr"><div><div class="label">Image URL</div><input id="backgroundUrl" placeholder="https://example.com/image.jpg"/></div></div><div class="actions"><button onclick="saveBackgroundUrl()">Save Background</button><button class="danger" onclick="clearBackgroundUrl()">Remove Background</button></div><div class="note" id="backgroundMessage"></div><div class="bg-preview" id="backgroundPreview"></div></div></div></div></div></div></section>
+</div>
+<div class="rules-modal hidden" id="penaltyRulesModal" onclick="if(event.target===this)closePenaltyRules()">
+<div class="rules-box">
+<div class="rules-header">
+<h2>⚖️ Respawn Zone Penalty Rules</h2>
+<button class="close-rules" onclick="closePenaltyRules()">✕</button>
+</div>
+<div class="rules-content">
+<p>Everything earned in Respawn Zone is tracked and displayed.</p>
+<ul>
+<li>Penalty games still appear on profiles</li>
+<li>Penalty games still count toward rarity statistics</li>
+<li>Penalty games still count toward trophies per day</li>
+</ul>
+<div class="rules-callout"><strong>Only leaderboard score is affected by penalties.</strong></div>
+<hr/>
+<h3>⚡ Autopop</h3>
+<p>Fully autopopped games receive 0 leaderboard score.</p>
+<p>This also applies if the original platinum was earned before joining the community.</p>
+<hr/>
+<h3>🧹 Shovelware</h3>
+<p>Shovelware games receive 0 leaderboard score.</p>
+<p>What counts as shovelware is determined by the Respawn Zone admins to keep the leaderboard competitive and fair.</p>
+<hr/>
+<h3>♻️ Stack / Duplicate - Semi-Autopop ⚠️</h3>
+<p>Duplicate and semi-autopop scores are based on platinum rarity:</p>
+<table class="rules-table">
+<thead><tr><th>Platinum Rarity</th><th>Score Given ♻️</th><th>Score With Autopop ⚠️</th></tr></thead>
+<tbody>
+<tr><td>0% – 1%</td><td>100%</td><td>50%</td></tr>
+<tr><td>1.1% – 5%</td><td>50%</td><td>25%</td></tr>
+<tr><td>5.1% – 10%</td><td>25%</td><td>0%</td></tr>
+<tr><td>10%+</td><td>0%</td><td>0%</td></tr>
+</tbody>
+</table>
+<p>If the original platinum was earned before joining Respawn Zone, no duplicate penalty applies unless the new version includes autopopping.</p>
+<p>All stack and autopop cases are still reviewed individually by the Respawn Zone admins to prevent leaderboard abuse and to allow fair judgment in exceptional cases.</p>
+<p>Admins may adjust scores for cases such as:</p>
+<ul>
+<li>Major remasters</li>
+<li>Versions with significant new content</li>
+<li>Games where the replay itself is still considered a major achievement</li>
+<li>Excessive duplicate stacking</li>
+<li>Unusual autopop behavior or transfer systems</li>
+</ul>
+<hr/>
+<h3>🔧 Other</h3>
+<p>Manual admin decision for edge cases not covered by the standard rules.</p>
+</div>
+</div>
+</div>
+<div class="chart-tooltip" id="chartTooltip"></div>
+<section class="view" id="updatesView"><div class="subtabs"><button class="subtab active" onclick="showSubView('weeklyUpdateSubView',this)">Weekly Update</button><button class="subtab" onclick="showSubView('yearBaselinesSubView',this)">Year Baselines</button></div><div class="subview active" id="weeklyUpdateSubView"><div class="grid"><div class="card span-12"><h2 class="section-title">Weekly Update</h2><div class="note">Enter current total trophies. Choose an old date to edit it, or use Recent Weekly Updates.</div><div class="form-grid" style="margin:14px 0;grid-template-columns:220px"><div><div class="label">Update Date</div><input id="weeklyUpdateDate" onchange="renderWeeklyUpdateRows()" type="date"/></div></div><div style="overflow-x:auto"><table><thead><tr><th>Member</th><th>Bronze</th><th>Silver</th><th>Gold</th><th>Platinums</th></tr></thead><tbody id="weeklyUpdateRows"></tbody></table></div><div class="actions"><button onclick="copyLastWeeklyValues()">Copy Values From Last Update</button><button onclick="saveWeeklyUpdate()">Save Weekly Update</button></div><div class="note" id="weeklyUpdateMessage"></div><div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-top:22px">
+  <div>
+    <h3 style="margin:0">Saved Weekly Updates</h3>
+    <div class="note">Grouped by year. Search by date or year.</div>
+  </div>
+  <div style="min-width:220px">
+    <div class="label">Search date or year</div>
+    <input id="weeklyArchiveSearch" placeholder="2026 or 17-05..." oninput="renderRecentUpdates()">
+  </div>
+</div>
+<div id="recentUpdatesRows" style="margin-top:14px"></div><div class="mini-card" id="updateDetailsPanel" style="margin-top:14px;display:none"></div></div></div></div><div class="subview" id="yearBaselinesSubView"><div class="grid"><div class="card span-12"><h2 class="section-title">Year Baselines</h2><div class="note">Set each active member's starting totals for a year.</div><div class="form-grid" style="margin-top:14px;grid-template-columns:220px"><div><div class="label">Year</div><input id="baselineYear" onchange="renderBaselineRows()" type="number"/></div></div><div style="overflow-x:auto;margin-top:14px"><table><thead><tr><th>Member</th><th>Bronze</th><th>Silver</th><th>Gold</th><th>Platinums</th></tr></thead><tbody id="baselineRows"></tbody></table></div><div class="actions"><button onclick="saveYearBaselines()">Save Year Baselines</button></div><div class="note" id="baselineMessage"></div></div></div></div></section>
+<dialog id="memberDialog" style="border:1px solid rgba(255,255,255,.2);border-radius:22px;background:#0b1830;color:white;max-width:900px;width:calc(100% - 24px);padding:0"><div class="card" style="box-shadow:none;border:none"><h2 class="section-title" id="memberDialogTitle">Add Member</h2><div class="form-grid"><div><div class="label">PSN ID</div><input id="formPsn"/></div><div><div class="label">Country Code</div><input id="formCountry"/></div><div><div class="label">Join Date</div><input id="formJoinDate" type="date"/></div><div><div class="label">Avatar Image URL</div><input id="formAvatar"/></div><div><div class="label">Left Date</div><input id="formLeftDate" type="date"/></div></div><div class="actions"><button onclick="saveMemberForm()">Save Profile</button><button onclick="document.getElementById('memberDialog').close()">Cancel</button></div><div class="note" id="memberFormMessage"></div></div></dialog>
+<script>
+
+function openPenaltyRules(){
+ const modal=document.getElementById('penaltyRulesModal');
+ if(modal)modal.classList.remove('hidden');
+}
+function closePenaltyRules(){
+ const modal=document.getElementById('penaltyRulesModal');
+ if(modal)modal.classList.add('hidden');
+}
+
+const STORAGE_KEY='respawn_leaderboard_stable_v2';
+const emptyState={members:[],updates:[],platinums:[],penalties:[],settings:{backgroundUrl:'',logoImage:'',subtitle:'For trophy hunters who can take a joke.'}};
+let state=loadState(),selectedMemberId=null,editingMemberId=null,profileScope='overall',selectedRareHunterId=null;
+selectedMemberId=state.members[0]?.id||null;
+function loadState(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||structuredClone(emptyState)}catch{return structuredClone(emptyState)}}
+function normalizeState(){state.members ||= [];state.updates ||= [];state.platinums ||= [];state.penalties ||= [];state.settings ||= {backgroundUrl:'',logoImage:'',subtitle:'For trophy hunters who can take a joke.'};state.settings.backgroundUrl ||= '';state.settings.logoImage ||= '';state.settings.subtitle ||= 'For trophy hunters who can take a joke.';state.members.forEach(m=>{m.baselines ||= {};m.status ||= 'active'; if(!['active','inactive','left'].includes(m.status))m.status='active';m.country ||= 'NO';m.joinDate ||= today();});state.platinums.forEach((p,i)=>{p.penaltyType ||= 'None';p.penaltyPoints = Number(p.penaltyPoints||0);p.addedOrder = Number(p.addedOrder||i+1);p.addedAt ||= p.addedOrder || i+1;});}
+
+function getRespawnCloudState(){
+ normalizeState();
+ return JSON.parse(JSON.stringify(state));
+}
+
+function setRespawnCloudState(data){
+ if(!data||typeof data!=='object')return;
+ state=data;
+ normalizeState();
+ saveState();
+ renderAll();
+}
+
+function saveState(){normalizeState();localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}
+function uid(p){return`${p}-${Date.now()}-${Math.random().toString(16).slice(2)}`}
+function today(){return new Date().toISOString().slice(0,10)}
+function formatDateEU(dateStr){if(!dateStr||!dateStr.includes('-'))return dateStr;const [y,m,d]=dateStr.split('-');return `${d}-${m}-${y}`}
+function format(n){return Number(n||0).toLocaleString('en-US')}
+function trophyTotal(s){return Number(s?.bronze||0)+Number(s?.silver||0)+Number(s?.gold||0)+Number(s?.platinum||0)}
+function trophyScore(s){return Number(s?.bronze||0)*15+Number(s?.silver||0)*30+Number(s?.gold||0)*90+Number(s?.platinum||0)*300}
+function getFlagUrl(c){return`https://flagcdn.com/w40/${String(c||'no').toLowerCase()}.png`}
+function defaultAvatar(seed){return`https://api.dicebear.com/8.x/bottts/svg?seed=${encodeURIComponent(seed||'Respawn')}`}
+function activeMembers(){return state.members.filter(m=>m.status!=='left'&&m.status!=='inactive')}
+function membersByStatus(status='active'){if(status==='all')return state.members;if(status==='left')return state.members.filter(m=>m.status==='left');if(status==='inactive')return state.members.filter(m=>m.status==='inactive');return activeMembers()}
+function baselineEligibleMembers(year){
+ const endOfYear=new Date(`${year}-12-31`);
+ return activeMembers().filter(m=>new Date(m.joinDate||today())<=endOfYear);
+}
+function getYears(){const y=new Set();state.updates.forEach(u=>y.add(u.date.slice(0,4)));state.members.forEach(m=>Object.keys(m.baselines||{}).forEach(v=>y.add(v)));state.platinums.forEach(p=>y.add(p.date.slice(0,4)));if(!y.size)y.add(String(new Date().getFullYear()));return[...y].sort((a,b)=>b.localeCompare(a))}
+function getLatestUpdateDate(){return[...new Set(state.updates.map(u=>u.date))].sort().at(-1)||null}
+function getPreviousDate(date){return[...new Set(state.updates.map(u=>u.date))].sort().filter(d=>d<date).at(-1)||null}
+function getUpdate(memberId,date){return state.updates.find(u=>u.memberId===memberId&&u.date===date)||null}
+function getLatestUpdate(memberId){return state.updates.filter(u=>u.memberId===memberId).sort((a,b)=>a.date.localeCompare(b.date)).at(-1)||null}
+function nextPlatinumAddedAt(){return Math.max(0,...state.platinums.map(p=>Number(p.addedAt||p.addedOrder||0)))+1}
+function sortPlatinumsByDateAndOrder(list, newestFirst=false){return [...list].sort((a,b)=>{const dateCompare=newestFirst?b.date.localeCompare(a.date):a.date.localeCompare(b.date);if(dateCompare!==0)return dateCompare;return Number(a.addedOrder||0)-Number(b.addedOrder||0)})}
+function sameDatePlayerPlatinums(plat){
+ return sortPlatinumsByDateAndOrder(state.platinums.filter(p=>p.memberId===plat.memberId&&p.date===plat.date));
+}
+function movePlatinum(id,direction){
+ const plat=state.platinums.find(p=>p.id===id);
+ if(!plat)return;
+ const group=sameDatePlayerPlatinums(plat);
+ const index=group.findIndex(p=>p.id===id);
+ const targetIndex=index+direction;
+ if(index<0||targetIndex<0||targetIndex>=group.length)return;
+ const target=group[targetIndex];
+ const currentOrder=Number(plat.addedOrder||0);
+ plat.addedOrder=Number(target.addedOrder||0);
+ target.addedOrder=currentOrder;
+ saveState();
+ renderAll();
+}
+function platinumMoveButtons(p){
+ const group=sameDatePlayerPlatinums(p);
+ if(group.length<2)return '';
+ const index=group.findIndex(x=>x.id===p.id);
+ return `<button ${index===0?'disabled':''} onclick="movePlatinum('${p.id}',-1)">↑</button> <button ${index===group.length-1?'disabled':''} onclick="movePlatinum('${p.id}',1)">↓</button>`;
+}
+function getBaseline(member,year){return member.baselines?.[year]||{bronze:0,silver:0,gold:0,platinum:0}}
+function subtractStats(current,base){return{bronze:Math.max(0,Number(current?.bronze||0)-Number(base?.bronze||0)),silver:Math.max(0,Number(current?.silver||0)-Number(base?.silver||0)),gold:Math.max(0,Number(current?.gold||0)-Number(base?.gold||0)),platinum:Math.max(0,Number(current?.platinum||0)-Number(base?.platinum||0))}}
+function penalizedPlatinums(memberId=null,scope='overall'){
+ const fromPlats=state.platinums.filter(p=>(!memberId||p.memberId===memberId)&&(scope==='overall'||p.date.startsWith(scope))&&Number(p.penaltyPoints||0)>0);
+ const legacy=(state.penalties||[]).filter(p=>(!memberId||p.memberId===memberId)&&(scope==='overall'||p.date.startsWith(scope))).map(p=>({id:p.id,memberId:p.memberId,date:p.date,game:p.reason||'-',penaltyType:p.type||'Other',penaltyPoints:Number(p.points||0),legacy:true}));
+ return [...fromPlats,...legacy];
+}
+function penaltyTotal(id,scope='overall'){return penalizedPlatinums(id,scope).reduce((s,p)=>s+Number(p.penaltyPoints||0),0)}
+function penaltySummary(id,scope='overall'){const list=penalizedPlatinums(id,scope);return{shovelware:list.filter(p=>p.penaltyType==='Shovelware').length,autopop:list.filter(p=>p.penaltyType==='Autopop').length,semi:list.filter(p=>p.penaltyType==='Semi-Autopop').length,stack:list.filter(p=>p.penaltyType==='Stack'||p.penaltyType==='Stack/Duplicate').length,exploit:list.filter(p=>p.penaltyType==='Exploit').length,other:list.filter(p=>p.penaltyType==='Other').length}}
+function averageRarity(id,scope='overall'){const p=state.platinums.filter(x=>x.memberId===id&&(scope==='overall'||x.date.startsWith(scope))&&Number(x.rarity)>0);return p.length?p.reduce((s,x)=>s+Number(x.rarity),0)/p.length:0}
+function lastFiveRarity(id,scope='overall'){const p=sortPlatinumsByDateAndOrder(state.platinums.filter(x=>x.memberId===id&&(scope==='overall'||x.date.startsWith(scope))&&Number(x.rarity)>0),true).slice(0,5);return p.length?p.reduce((s,x)=>s+Number(x.rarity),0)/p.length:0}
+function rarityClass(value){
+ if(!value)return 'tier5';
+ if(value<=1)return 'tier1';
+ if(value<=5)return 'tier2';
+ if(value<=10)return 'tier3';
+ if(value<=15)return 'tier4';
+ return 'tier5';
+}
+function rarityBadge(value){return `<span class="rarity-wrap"><span>${Number(value||0).toFixed(1)}%</span><span class="rarity-bar ${rarityClass(value)}"></span></span>`}
+function penaltyLabel(type){
+ const map={
+  'Shovelware':'Shovelware',
+  'Autopop':'Autopop',
+  'Semi-Autopop':'Semi-Autopop',
+  'Stack/Duplicate':'Stack/Duplicate',
+  'Stack':'Stack/Duplicate',
+  'Exploit':'Exploit',
+  'Other':'Other'
+ };
+ return map[type]||'';
+}
+function penaltyIcon(type){
+ const map={
+  'Shovelware':'🧹',
+  'Autopop':'⚡',
+  'Semi-Autopop':'⚠️',
+  'Stack/Duplicate':'♻️',
+  'Stack':'♻️',
+  'Exploit':'🔧',
+  'Other':'🔧'
+ };
+ return map[type]||'';
+}
+function penaltyIconSpan(type){
+ const icon=penaltyIcon(type);
+ const label=penaltyLabel(type);
+ return icon?`<span title="${label}" aria-label="${label}" style="cursor:default">${icon}</span>`:'';
+}
+function gameWithPenaltyIcon(p){
+ const icon=penaltyIconSpan(p.penaltyType);
+ return `${icon?icon+' ':''}${p.game||'-'}`;
+}
+function daysBetween(a,b){if(!a||!b)return 1;return Math.max(1,Math.round((new Date(b)-new Date(a))/86400000))}
+function startOfYear(y){return`${y}-01-01`}
+function endDate(member,fallback){return member.leftDate&&new Date(member.leftDate)<new Date(fallback)?member.leftDate:fallback}
+function firstActiveDate(member,year){return String(new Date(member.joinDate||today()).getFullYear())===String(year)?member.joinDate:startOfYear(year)}
+function memberHasStatsInYear(id,year){return state.updates.some(u=>u.memberId===id&&u.date.startsWith(year)&&trophyTotal(u)>0)||state.platinums.some(p=>p.memberId===id&&p.date.startsWith(year))}
+function getMemberStats(member,scope='overall'){
+ if(scope==='overall'){
+  const latest=getLatestUpdate(member.id);
+  if(!latest)return{...member,stats:{bronze:0,silver:0,gold:0,platinum:0},score:0,weeklyGain:0,trophiesPerDay:0,avgRarity:averageRarity(member.id),last5Rarity:lastFiveRarity(member.id),penalties:penaltySummary(member.id)};
+  const firstYear=Object.keys(member.baselines||{}).sort()[0]||String(new Date(member.joinDate||today()).getFullYear());
+  const stats=subtractStats(latest,getBaseline(member,firstYear));
+  const prevDate=getPreviousDate(latest.date);
+  const prev=subtractStats(getUpdate(member.id,prevDate)||latest,getBaseline(member,firstYear));
+  const weeklyGain=Math.max(0,trophyTotal(stats)-trophyTotal(prev));
+  const stop=endDate(member,latest.date);
+  return{...member,stats,score:trophyScore(stats)-penaltyTotal(member.id),weeklyGain,trophiesPerDay:trophyTotal(stats)/daysBetween(member.joinDate,stop),avgRarity:averageRarity(member.id),last5Rarity:lastFiveRarity(member.id),penalties:penaltySummary(member.id)};
+ }
+ const updates=state.updates.filter(u=>u.memberId===member.id&&u.date.startsWith(scope)).sort((a,b)=>a.date.localeCompare(b.date));
+ if(!updates.length)return{...member,stats:{bronze:0,silver:0,gold:0,platinum:0},score:0,weeklyGain:0,trophiesPerDay:0,avgRarity:averageRarity(member.id,scope),last5Rarity:lastFiveRarity(member.id,scope),penalties:penaltySummary(member.id,scope)};
+ const latest=updates.at(-1),stats=subtractStats(latest,getBaseline(member,scope)),stop=endDate(member,latest.date);
+ return{...member,stats,score:trophyScore(stats)-penaltyTotal(member.id,scope),weeklyGain:trophyTotal(stats),trophiesPerDay:trophyTotal(stats)/daysBetween(firstActiveDate(member,scope),stop),avgRarity:averageRarity(member.id,scope),last5Rarity:lastFiveRarity(member.id,scope),penalties:penaltySummary(member.id,scope)};
+}
+function showView(id,btn){
+ document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ btn?.classList.add('active');
+ if(id==='membersView')requestAnimationFrame(()=>renderMemberProfile());
+ if(id==='communityRarityView')requestAnimationFrame(()=>{drawCommunityRarityChart();drawCompareRarityChart();});
+}
+function showListsHallOfShame(){
+ const listsTab=[...document.querySelectorAll('.tab')].find(t=>t.textContent.trim()==='Lists');
+ showView('listsView',listsTab);
+ const shameBtn=[...document.querySelectorAll('.subtab')].find(t=>t.textContent.trim()==='Hall of Shame');
+ showSubView('penaltyListView',shameBtn);
+}
+function goToPlatinumVaultList(){
+ const listsTab=[...document.querySelectorAll('.tab')].find(t=>t.textContent.trim()==='Lists');
+ showView('listsView',listsTab);
+ const vaultBtn=[...document.querySelectorAll('.subtab')].find(t=>t.textContent.trim()==='Platinum Vault');
+ showSubView('platinumListView',vaultBtn);
+}
+function goToCommunityRarityLast90(){
+ const indexTab=[...document.querySelectorAll('.tab')].find(t=>t.textContent.trim()==='Index Zone');
+ const communityTab=null;
+ showView('communityRarityView',communityTab);
+ const scope=document.getElementById('communityRarityScope');
+ if(scope){
+  scope.value='last90days';
+  drawCommunityRarityChart();
+  drawCompareRarityChart();
+ }
+}
+function showSubView(id,btn){document.querySelectorAll('.subview').forEach(v=>v.classList.remove('active'));document.querySelectorAll('.subtab').forEach(t=>t.classList.remove('active'));document.getElementById(id).classList.add('active');btn?.classList.add('active')}
+function setProfileScope(s){profileScope=s;renderMemberProfile()}
+function renderLeaderboardScope(){
+ const s=document.getElementById('leaderboardScope');
+ if(!s)return;
+
+ const currentYear=String(new Date().getFullYear());
+ const hasUserPicked=s.dataset.userPicked==='true';
+ const cur=s.value||'';
+
+ s.innerHTML='<option value="overall">Overall</option>'+getYears().map(y=>`<option value="${y}">${y}</option>`).join('');
+
+ if(!hasUserPicked){
+  s.value=[...s.options].some(o=>o.value===currentYear)?currentYear:'overall';
+  s.dataset.defaultYearApplied='true';
+ }else{
+  s.value=[...s.options].some(o=>o.value===cur)?cur:'overall';
+ }
+}
+function leaderboardMembers(){const scope=document.getElementById('leaderboardScope').value,status=document.getElementById('leaderboardStatus').value,sortBy=document.getElementById('leaderboardSort')?.value||'score';let members=state.members;if(status==='active')members=activeMembers();const ranked=members.map(m=>getMemberStats(m,scope)).filter(m=>scope==='overall'||trophyTotal(m.stats)>0);if(sortBy==='trophiesPerDay')return ranked.sort((a,b)=>b.trophiesPerDay-a.trophiesPerDay);if(sortBy==='avgRarity')return ranked.sort((a,b)=>a.avgRarity-b.avgRarity);return ranked.sort((a,b)=>b.score-a.score)}
+function rankMovementFor(memberId,currentRank,members){
+ const sortBy=document.getElementById('leaderboardSort')?.value||'score';
+
+ // Movement arrows only make sense for the main Score leaderboard.
+ if(sortBy!=='score'){
+  return '<span class="move-same">—</span>';
+ }
+
+ const latestDate=getLatestUpdateDate();
+ const prevDate=getPreviousDate(latestDate);
+
+ // Only show NEW on the member's very first weekly update ever.
+ const memberUpdates=state.updates
+  .filter(u=>u.memberId===memberId)
+  .sort((a,b)=>a.date.localeCompare(b.date));
+
+ if(memberUpdates.length===1){
+  return '<span class="move-up">NEW</span>';
+ }
+
+ if(!prevDate)return '<span class="move-same">—</span>';
+
+ const scope=document.getElementById('leaderboardScope').value||'overall';
+ const status=document.getElementById('leaderboardStatus').value||'active';
+
+ let source=state.members;
+ if(status==='active')source=activeMembers();
+ if(status==='left')source=state.members.filter(m=>m.status==='left');
+
+ let previous=source.map(m=>{
+  const prevUpdate=getUpdate(m.id,prevDate);
+  if(!prevUpdate)return null;
+
+  let stats;
+
+  if(scope==='overall'){
+   const firstYear=Object.keys(m.baselines||{}).sort()[0]||String(new Date(m.joinDate||today()).getFullYear());
+   stats=subtractStats(prevUpdate,getBaseline(m,firstYear));
+  }else{
+   if(!prevUpdate.date.startsWith(scope))return null;
+   stats=subtractStats(prevUpdate,getBaseline(m,scope));
+  }
+
+  return {
+   ...m,
+   stats,
+   score:trophyScore(stats)-penaltyTotal(m.id,scope),
+   trophiesPerDay:0,
+   avgRarity:averageRarity(m.id,scope),
+   penalties:penaltySummary(m.id,scope)
+  };
+ }).filter(Boolean).sort((a,b)=>b.score-a.score);
+
+ const oldIndex=previous.findIndex(m=>m.id===memberId);
+ if(oldIndex<0)return '<span class="move-same">—</span>';
+
+ // Compare only against members that existed in BOTH snapshots.
+ const currentIds=members.map(m=>m.id);
+ const previousIds=previous.map(m=>m.id);
+ const commonIds=currentIds.filter(id=>previousIds.includes(id));
+
+ const currentCommonRank=commonIds.indexOf(memberId)+1;
+ const previousCommonRank=previousIds.filter(id=>commonIds.includes(id)).indexOf(memberId)+1;
+
+ if(currentCommonRank<=0||previousCommonRank<=0)return '<span class="move-same">—</span>';
+
+ const delta=previousCommonRank-currentCommonRank;
+
+ if(delta>0)return `<span class="move-up">▲${delta}</span>`;
+ if(delta<0)return `<span class="move-down">▼${Math.abs(delta)}</span>`;
+
+ return '<span class="move-same">—</span>';
+}
+function getSinceLastUpdateRankings(){
+ const latestUpdateDate=getLatestUpdateDate();
+ const previousUpdateDate=getPreviousDate(latestUpdateDate);
+
+ if(!latestUpdateDate||!previousUpdateDate){
+  return {latestDate:latestUpdateDate,previousDate:previousUpdateDate,rankings:[]};
+ }
+
+ const rankings=activeMembers().map(m=>{
+  const latest=getUpdate(m.id,latestUpdateDate);
+  const old=getUpdate(m.id,previousUpdateDate);
+  if(!latest||!old)return null;
+
+  const gainStats={
+   bronze:Math.max(0,Number(latest.bronze||0)-Number(old.bronze||0)),
+   silver:Math.max(0,Number(latest.silver||0)-Number(old.silver||0)),
+   gold:Math.max(0,Number(latest.gold||0)-Number(old.gold||0)),
+   platinum:Math.max(0,Number(latest.platinum||0)-Number(old.platinum||0))
+  };
+  const gain=trophyTotal(gainStats);
+  if(gain<=0)return null;
+
+  return {member:m,gainStats,gain,latestDate:latestUpdateDate,previousDate:previousUpdateDate};
+ }).filter(Boolean).sort((a,b)=>b.gain-a.gain||a.member.psn.localeCompare(b.member.psn));
+
+ return {latestDate:latestUpdateDate,previousDate:previousUpdateDate,rankings};
+}
+function getSinceLastUpdateLeader(){
+ const data=getSinceLastUpdateRankings();
+ const top=data.rankings[0];
+ return {
+  member:top?.member||null,
+  gain:top?.gain||0,
+  latestDate:data.latestDate,
+  previousDate:data.previousDate
+ };
+}
+function goToActivityRankings(period='weekly',sort='gain'){
+ const periodSel=document.getElementById('activityPeriod');
+ const sortSel=document.getElementById('activitySort');
+ if(periodSel)periodSel.value=period;
+ if(sortSel)sortSel.value=sort;
+ goToSinceLastUpdateRankings();
+}
+function goToSinceLastUpdateRankings(){
+ const period=document.getElementById('activityPeriod');
+ const sort=document.getElementById('activitySort');
+ if(period)period.value='weekly';
+ if(sort)sort.value='score';
+
+ document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+ const view=document.getElementById('sinceLastUpdateView');
+ if(view)view.classList.add('active');
+ requestAnimationFrame(()=>renderSinceLastUpdateRankings());
+}
+function activityPlatinumsFor(memberId,startDate,endDate){
+ return state.platinums.filter(p=>
+  p.memberId===memberId &&
+  p.date>startDate &&
+  p.date<=endDate &&
+  Number(p.rarity)>0
+ );
+}
+
+function activityPenaltySummary(memberId,startDate,endDate){
+ const list=state.platinums.filter(p=>
+  p.memberId===memberId &&
+  p.date>startDate &&
+  p.date<=endDate &&
+  Number(p.penaltyPoints||0)>0
+ );
+ return {
+  list,
+  total:list.reduce((s,p)=>s+Number(p.penaltyPoints||0),0),
+  count:list.length
+ };
+}
+
+function buildActivityRow(member,oldUpdate,latestUpdate,previousDate,latestDate,days){
+ const gainStats={
+  bronze:Math.max(0,Number(latestUpdate.bronze||0)-Number(oldUpdate.bronze||0)),
+  silver:Math.max(0,Number(latestUpdate.silver||0)-Number(oldUpdate.silver||0)),
+  gold:Math.max(0,Number(latestUpdate.gold||0)-Number(oldUpdate.gold||0)),
+  platinum:Math.max(0,Number(latestUpdate.platinum||0)-Number(oldUpdate.platinum||0))
+ };
+
+ const gain=trophyTotal(gainStats);
+ if(gain<=0)return null;
+
+ const baseScore=trophyScore(gainStats);
+ const plats=activityPlatinumsFor(member.id,previousDate,latestDate);
+ const avgRarity=plats.length?plats.reduce((s,p)=>s+Number(p.rarity||0),0)/plats.length:0;
+ const penalties=activityPenaltySummary(member.id,previousDate,latestDate);
+ const score=Math.max(0,baseScore-penalties.total);
+
+ return {
+  member,
+  gainStats,
+  gain,
+  baseScore,
+  score,
+  penalties,
+  avgRarity,
+  platCount:plats.length,
+  perDay:gain/Math.max(1,days),
+  latestDate,
+  previousDate,
+  days
+ };
+}
+
+function getActivityRankings(period='weekly'){
+ if(period==='last90'){
+  const latestDate=getLatestUpdateDate();
+  const cutoff=new Date(Date.now()-90*24*60*60*1000);
+  if(!latestDate)return {period,latestDate:null,previousDate:null,rankings:[]};
+
+  const rankings=activeMembers().map(m=>{
+   const latest=getUpdate(m.id,latestDate);
+   if(!latest)return null;
+
+   const candidates=state.updates
+    .filter(u=>u.memberId===m.id&&new Date(u.date)>=cutoff)
+    .sort((a,b)=>a.date.localeCompare(b.date));
+
+   if(!candidates.length)return null;
+   const old=candidates[0];
+   const days=Math.max(1,Math.round((new Date(latestDate)-new Date(old.date))/(24*60*60*1000)));
+
+   return buildActivityRow(m,old,latest,old.date,latestDate,days);
+  }).filter(Boolean);
+
+  return {period,latestDate,previousDate:null,rankings};
+ }
+
+ const latestUpdateDate=getLatestUpdateDate();
+ const previousUpdateDate=getPreviousDate(latestUpdateDate);
+ if(!latestUpdateDate||!previousUpdateDate)return {period,latestDate:latestUpdateDate,previousDate:previousUpdateDate,rankings:[]};
+
+ const rankings=activeMembers().map(m=>{
+  const latest=getUpdate(m.id,latestUpdateDate);
+  const old=getUpdate(m.id,previousUpdateDate);
+  if(!latest||!old)return null;
+  return buildActivityRow(m,old,latest,previousUpdateDate,latestUpdateDate,7);
+ }).filter(Boolean);
+
+ return {period,latestDate:latestUpdateDate,previousDate:previousUpdateDate,rankings};
+}
+
+function renderSinceLastUpdateRankings(){
+ const period=document.getElementById('activityPeriod')?.value||'weekly';
+ const sort=document.getElementById('activitySort')?.value||'score';
+ const data=getActivityRankings(period);
+
+ const title=document.getElementById('activityRankingsTitle');
+ const summary=document.getElementById('sinceLastUpdateSummary');
+ const rows=document.getElementById('sinceLastUpdateRows');
+
+ if(title)title.textContent=period==='last90'?'Activity Leaderboard · Last 90 Days':'Activity Leaderboard · Since Last Update';
+
+ if(!data.rankings.length){
+  if(summary)summary.textContent=period==='last90'?'No 90-day activity data available yet.':'Needs at least two weekly updates.';
+  if(rows)rows.innerHTML='<tr><td colspan="12" class="note">No comparison available yet.</td></tr>';
+  return;
+ }
+
+ data.rankings.sort((a,b)=>{
+  if(sort==='gain')return b.gain-a.gain||b.score-a.score;
+  if(sort==='perDay')return b.perDay-a.perDay||b.gain-a.gain;
+  if(sort==='avgRarity')return (a.avgRarity||9999)-(b.avgRarity||9999);
+  if(sort==='platinum')return b.gainStats.platinum-a.gainStats.platinum||b.score-a.score;
+  if(sort==='gold')return b.gainStats.gold-a.gainStats.gold||b.score-a.score;
+  if(sort==='silver')return b.gainStats.silver-a.gainStats.silver||b.score-a.score;
+  if(sort==='bronze')return b.gainStats.bronze-a.gainStats.bronze||b.score-a.score;
+  return b.score-a.score||b.gain-a.gain;
+ });
+
+ if(summary){
+  if(period==='last90'){
+   summary.innerHTML='Leaderboard from last 90 days.';
+  }else{
+   summary.innerHTML=`Leaderboard from last update: <strong>${formatDateEU(data.previousDate)}</strong> to <strong>${formatDateEU(data.latestDate)}</strong>.`;
+  }
+ }
+
+ if(rows){
+  rows.innerHTML=data.rankings.map((r,i)=>`<tr>
+   <td><div class="rank">${i+1}</div></td>
+   <td><div class="player-line"><img class="avatar" src="${r.member.avatar||defaultAvatar(r.member.psn)}"><img class="flag" src="${getFlagUrl(r.member.country)}"><div><button class="link-button" onclick="goToMember('${r.member.id}')">${r.member.psn}</button></div></div></td>
+   <td class="bronze center">+${format(r.gainStats.bronze)}</td>
+   <td class="silver center">+${format(r.gainStats.silver)}</td>
+   <td class="gold center">+${format(r.gainStats.gold)}</td>
+   <td class="platinum center">+${format(r.gainStats.platinum)}</td>
+   <td class="green center"><strong>+${format(r.gain)}</strong></td>
+   <td class="center"><strong>${format(r.score)}</strong></td>
+   <td class="center">${r.avgRarity?rarityBadge(r.avgRarity):'<span class="small">-</span>'}</td>
+   <td class="gold center"><strong>${r.perDay.toFixed(1)}/day</strong></td>
+   <td class="small center">${r.penalties.count?`${r.penalties.count} (-${format(r.penalties.total)})`:'-'}</td>
+   <td class="small">${formatDateEU(r.previousDate)} → ${formatDateEU(r.latestDate)}</td>
+  </tr>`).join('');
+ }
+}
+
+function getLastPlatinum(){
+ return [...state.platinums].sort((a,b)=>
+  b.date.localeCompare(a.date)||
+  Number(b.addedAt||b.addedOrder||0)-Number(a.addedAt||a.addedOrder||0)
+ )[0]||null;
+}
+function goToLastPlatinumMember(){
+ const lastPlat=getLastPlatinum();
+ if(!lastPlat)return;
+ goToMember(lastPlat.memberId);
+}
+function lifetimeMembers(){
+ const status=document.getElementById('lifetimeStatus')?.value||'all';
+ const sortBy=document.getElementById('lifetimeSort')?.value||'score';
+
+ let members=state.members.filter(m=>m.status!=='left');
+ if(status==='active')members=activeMembers();
+ 
+
+ const rows=members.map(m=>{
+  const latest=getLatestUpdate(m.id);
+  const stats=latest?{
+   bronze:Number(latest.bronze||0),
+   silver:Number(latest.silver||0),
+   gold:Number(latest.gold||0),
+   platinum:Number(latest.platinum||0)
+  }:{bronze:0,silver:0,gold:0,platinum:0};
+
+  return {
+   member:m,
+   stats,
+   total:trophyTotal(stats),
+   score:trophyScore(stats),
+   last5:lastFiveRarity(m.id,'overall')
+  };
+ }).filter(r=>r.total>0||r.last5>0);
+
+ const sorters={
+  score:(a,b)=>b.score-a.score,
+  total:(a,b)=>b.total-a.total,
+  last5:(a,b)=>(a.last5||9999)-(b.last5||9999),
+  platinum:(a,b)=>b.stats.platinum-a.stats.platinum,
+  gold:(a,b)=>b.stats.gold-a.stats.gold,
+  silver:(a,b)=>b.stats.silver-a.stats.silver,
+  bronze:(a,b)=>b.stats.bronze-a.stats.bronze
+ };
+
+ return rows.sort(sorters[sortBy]||sorters.score);
+}
+
+
+
+
+function renderLifetimeBoard(){
+ const rows=document.getElementById('lifetimeBoardRows');
+ if(!rows)return;
+ const data=lifetimeMembers();
+
+ rows.innerHTML=data.map((r,i)=>`<tr>
+  <td><div class="rank">${i+1}</div></td>
+  <td><div class="player-line"><img class="avatar" src="${r.member.avatar||defaultAvatar(r.member.psn)}"><img class="flag" src="${getFlagUrl(r.member.country)}"><div><button class="link-button" onclick="goToMember('${r.member.id}')">${r.member.psn}</button></div></div></td>
+  <td class="bronze center">${format(r.stats.bronze)}</td>
+  <td class="silver center">${format(r.stats.silver)}</td>
+  <td class="gold center">${format(r.stats.gold)}</td>
+  <td class="platinum center">${format(r.stats.platinum)}</td>
+  <td class="green center"><strong>${format(r.total)}</strong></td>
+  <td class="center"><strong>${format(r.score)}</strong></td>
+  <td class="center">${r.last5?rarityBadge(r.last5):'<span class="small">0%</span>'}</td>
+ </tr>`).join('')||'<tr><td colspan="9" class="note">No lifetime data yet.</td></tr>';
+}
+
+function mainTilePlayer(member){
+ if(!member)return '<div class="small">-</div>';
+ return `
+  <div class="player-line">
+   <img class="avatar" src="${member.avatar||defaultAvatar(member.psn)}">
+   <img class="flag" src="${getFlagUrl(member.country)}">
+   <div><strong>${member.psn}</strong></div>
+  </div>
+ `;
+}
+
+function renderLeaderboard(){
+ renderLeaderboardScope();
+ const scope=document.getElementById('leaderboardScope').value||'overall';
+ const members=leaderboardMembers();
+
+ const statusFilter=document.getElementById('leaderboardStatus')?.value||'active';
+ const allowedRarityMembers=new Set(membersByStatus(statusFilter).map(m=>m.id));
+ const scopedRarities=state.platinums
+  .filter(p=>allowedRarityMembers.has(p.memberId)&&(scope==='overall'||p.date.startsWith(scope))&&Number(p.rarity)>0)
+  .map(p=>Number(p.rarity||0));
+ const avg=scopedRarities.length?scopedRarities.reduce((a,b)=>a+b,0)/scopedRarities.length:0;
+
+ const sinceLastUpdateLeader=getSinceLastUpdateLeader();
+
+ const last90=new Date(Date.now()-90*24*60*60*1000);
+ const rareHunterData=getRareHunterData();
+ let rareHunter={
+  psn: rareHunterData.member?.psn || '',
+  avg: rareHunterData.avg
+ };
+
+ const lastPlat=getLastPlatinum();
+ const lastMember=lastPlat?state.members.find(m=>m.id===lastPlat.memberId):null;
+
+ document.getElementById('latestUpdatePill').textContent=getLatestUpdateDate()?`Latest update · ${formatDateEU(getLatestUpdateDate())}`:'No updates yet';
+ document.getElementById('communityRarity').innerHTML=rarityBadge(avg);
+ const rarityNote=document.getElementById('communityRarityNote');
+ const rarityOwner=document.getElementById('communityRarityOwner');
+ const statusLabel=statusFilter.charAt(0).toUpperCase()+statusFilter.slice(1);
+ if(rarityOwner)rarityOwner.textContent=`${scope==='overall'?'Overall':scope} · ${statusLabel}`;
+ if(rarityNote)rarityNote.textContent='Selected Scope';
+
+ const weeklyProfile=document.getElementById('weeklyGrinderProfile');
+ if(weeklyProfile)weeklyProfile.innerHTML=mainTilePlayer(sinceLastUpdateLeader.member);
+ document.getElementById('weeklyGrinder').textContent=sinceLastUpdateLeader.gain?`+${format(sinceLastUpdateLeader.gain)} Trophies`:'-';
+ document.getElementById('weeklyGrinderNote').textContent=sinceLastUpdateLeader.gain?`${formatDateEU(sinceLastUpdateLeader.previousDate)} → ${formatDateEU(sinceLastUpdateLeader.latestDate)}`:'Needs at least two updates';
+
+ const rareHunterMember=rareHunterData.member||null;
+ const rareProfile=document.getElementById('underdogProfile');
+ if(rareProfile)rareProfile.innerHTML=mainTilePlayer(rareHunterMember);
+ document.getElementById('underdog').textContent=rareHunter.avg!==null?`${rareHunter.avg.toFixed(1)}% Avg Rarity`:'No qualifier';
+ const community90Cutoff=new Date(Date.now()-90*24*60*60*1000);
+ const community90Rarities=state.platinums
+  .filter(p=>new Date(p.date)>=community90Cutoff&&Number(p.rarity)>0)
+  .map(p=>Number(p.rarity));
+ const community90Avg=community90Rarities.length?community90Rarities.reduce((a,b)=>a+b,0)/community90Rarities.length:0;
+ document.getElementById('underdogNote').textContent=rareHunter.avg!==null?`Community avg ${community90Avg.toFixed(1)}% · Last 90 Days`:'Needs 3 platinums in last 90 days';
+
+ const lastProfile=document.getElementById('lastPlatinumProfile');
+ if(lastProfile)lastProfile.innerHTML=mainTilePlayer(lastMember);
+ document.getElementById('communityPerDay').textContent=lastPlat?lastPlat.game:'-';
+ document.getElementById('rankChangeNote').textContent=lastPlat?`${formatDateEU(lastPlat.date)}`:'No platinums yet';
+
+ document.getElementById('leaderboardHead').innerHTML='<tr><th>Rank</th><th>Member</th><th>Bronze</th><th>Silver</th><th>Gold</th><th>Plat</th><th>Score</th><th class="center">Avg<div class="small" style="display:flex;justify-content:center;gap:12px;text-transform:none;letter-spacing:0;margin-top:4px"><span>All</span><span>L5</span></div></th><th>/Day</th><th>Pen.</th></tr>';
+ document.getElementById('leaderboardBody').innerHTML=members.map((m,i)=>`<tr><td><div class="rank">${i+1}</div><div class="small center">${rankMovementFor(m.id,i+1,members)}</div></td><td><div class="player-line"><img class="avatar" src="${m.avatar||defaultAvatar(m.psn)}"><img class="flag" src="${getFlagUrl(m.country)}"><div><button class="link-button" onclick="goToMember('${m.id}')">${m.psn}</button></div></div></td><td class="bronze center">${format(m.stats.bronze)}</td><td class="silver center">${format(m.stats.silver)}</td><td class="gold center">${format(m.stats.gold)}</td><td class="platinum center">${format(m.stats.platinum)}</td><td class="center"><strong>${format(m.score)}</strong></td><td class="center">
+<div style="display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:nowrap">
+ <div style="min-width:74px">${rarityBadge(m.avgRarity)}</div>
+ <div style="min-width:74px">${m.last5Rarity?rarityBadge(m.last5Rarity):'<span class="small">-</span>'}</div>
+</div>
+</td><td class="center">${m.trophiesPerDay.toFixed(1)}</td><td class="small center">${(m.penalties.shovelware+m.penalties.autopop+m.penalties.semi+m.penalties.stack+m.penalties.exploit+m.penalties.other)||'-'}</td></tr>`).join('')||'<tr><td colspan="10" class="note">No members yet.</td></tr>'
+}
+function renderWeeklyUpdateRows(){
+ const date=document.getElementById('weeklyUpdateDate').value||today();
+ const hasExistingUpdates=state.updates.some(u=>u.date===date);
+ document.getElementById('weeklyUpdateRows').innerHTML=activeMembers().map(m=>{
+  const latest=hasExistingUpdates
+   ? (getUpdate(m.id,date)||{bronze:0,silver:0,gold:0,platinum:0})
+   : {bronze:0,silver:0,gold:0,platinum:0};
+
+  return `<tr>
+   <td><div class="player-line"><img class="avatar" src="${m.avatar||defaultAvatar(m.psn)}"><div><strong>${m.psn}</strong><div class="small">${m.country}</div></div></div></td>
+   <td><input type="number" data-update-member="${m.id}" data-field="bronze" value="${latest.bronze||0}"></td>
+   <td><input type="number" data-update-member="${m.id}" data-field="silver" value="${latest.silver||0}"></td>
+   <td><input type="number" data-update-member="${m.id}" data-field="gold" value="${latest.gold||0}"></td>
+   <td><input type="number" data-update-member="${m.id}" data-field="platinum" value="${latest.platinum||0}"></td>
+  </tr>`;
+ }).join('')||'<tr><td colspan="5" class="note">No active members yet.</td></tr>';
+}
+
+function copyLastWeeklyValues(){
+ const currentDate=document.getElementById('weeklyUpdateDate')?.value||today();
+ const dates=[...new Set(state.updates.map(u=>u.date))]
+  .filter(d=>d<currentDate)
+  .sort();
+
+ const lastDate=dates.at(-1)||getLatestUpdateDate();
+ if(!lastDate){
+  const msg=document.getElementById('weeklyUpdateMessage');
+  if(msg)msg.textContent='No previous update found.';
+  return;
+ }
+
+ activeMembers().forEach(m=>{
+  const previous=getUpdate(m.id,lastDate);
+  if(!previous)return;
+
+  ['bronze','silver','gold','platinum'].forEach(field=>{
+   const input=document.querySelector(`[data-update-member="${m.id}"][data-field="${field}"]`);
+   if(input)input.value=Number(previous[field]||0);
+  });
+ });
+
+ const msg=document.getElementById('weeklyUpdateMessage');
+ if(msg)msg.textContent=`Copied values from ${formatDateEU(lastDate)}.`;
+}
+
+function renderRecentUpdates(){
+ const box=document.getElementById('recentUpdatesRows');
+ if(!box)return;
+
+ const search=(document.getElementById('weeklyArchiveSearch')?.value||'').trim().toLowerCase();
+ const allDates=[...new Set(state.updates.map(u=>u.date))]
+  .sort((a,b)=>b.localeCompare(a))
+  .filter(date=>{
+   if(!search)return true;
+   return date.includes(search)||formatDateEU(date).toLowerCase().includes(search)||date.slice(0,4).includes(search);
+  });
+
+ if(!allDates.length){
+  box.innerHTML='<div class="note">No weekly updates found.</div>';
+  return;
+ }
+
+ const years=[...new Set(allDates.map(d=>d.slice(0,4)))].sort((a,b)=>b.localeCompare(a));
+
+ box.innerHTML=years.map(year=>{
+  const dates=allDates.filter(d=>d.startsWith(year));
+  return `<details class="mini-card" ${search?'open':''} style="margin-bottom:10px">
+   <summary style="cursor:pointer;font-weight:950">${year} · ${dates.length} updates</summary>
+   <div style="overflow-x:auto;margin-top:12px">
+    <table>
+     <thead><tr><th>Date</th><th>Members Updated</th><th>Total Trophy Gain</th><th>Actions</th></tr></thead>
+     <tbody>
+      ${dates.map(date=>{
+       const updates=state.updates.filter(u=>u.date===date);
+       const prev=getPreviousDate(date);
+       let gain=0;
+       updates.forEach(u=>{
+        const p=getUpdate(u.memberId,prev)||{bronze:0,silver:0,gold:0,platinum:0};
+        gain+=Math.max(0,trophyTotal(u)-trophyTotal(p));
+       });
+       return `<tr>
+        <td><strong>${formatDateEU(date)}</strong></td>
+        <td>${updates.length}</td>
+        <td class="green">+${format(gain)}</td>
+        <td><button onclick="viewWeeklyUpdate('${date}')">View</button> <button onclick="loadWeeklyUpdate('${date}')">Edit</button> <button class="danger" onclick="deleteWeeklyUpdate('${date}')">Delete</button></td>
+       </tr>`;
+      }).join('')}
+     </tbody>
+    </table>
+   </div>
+  </details>`;
+ }).join('');
+}
+
+function normalizeInputDate(date){
+ if(date&&date.includes('-')){
+  const parts=date.split('-');
+  if(parts[0]?.length===2&&parts[2]?.length===4)return `${parts[2]}-${parts[1]}-${parts[0]}`;
+ }
+ return date;
+}
+function viewWeeklyUpdate(date){date=normalizeInputDate(date);const updates=state.updates.filter(u=>u.date===date),panel=document.getElementById('updateDetailsPanel');panel.style.display='block';panel.innerHTML=`<h3 style="margin-top:0">Weekly Update · ${formatDateEU(date)}</h3><div style="overflow-x:auto"><table><thead><tr><th>Member</th><th>Bronze</th><th>Silver</th><th>Gold</th><th>Platinums</th></tr></thead><tbody>${updates.map(u=>{const m=state.members.find(x=>x.id===u.memberId);return`<tr><td>${m?.psn||'Unknown'}</td><td class="bronze">${format(u.bronze)}</td><td class="silver">${format(u.silver)}</td><td class="gold">${format(u.gold)}</td><td class="platinum">${format(u.platinum)}</td></tr>`}).join('')}</tbody></table></div>`}
+function loadWeeklyUpdate(date){date=normalizeInputDate(date);document.getElementById('weeklyUpdateDate').value=date;renderWeeklyUpdateRows();document.getElementById('weeklyUpdateMessage').textContent=`Loaded ${formatDateEU(date)}. Edit values and save again.`}
+function deleteWeeklyUpdate(date){date=normalizeInputDate(date);if(!confirm(`Delete weekly update for ${formatDateEU(date)}?`))return;state.updates=state.updates.filter(u=>u.date!==date);saveState();document.getElementById('weeklyUpdateMessage').textContent=`Deleted weekly update for ${formatDateEU(date)}.`;document.getElementById('updateDetailsPanel').style.display='none';renderAll()}
+function saveWeeklyUpdate(){const date=document.getElementById('weeklyUpdateDate').value||today();activeMembers().forEach(m=>{const u={date,memberId:m.id,bronze:0,silver:0,gold:0,platinum:0};document.querySelectorAll(`[data-update-member="${m.id}"]`).forEach(i=>u[i.dataset.field]=Number(i.value||0));const idx=state.updates.findIndex(x=>x.memberId===m.id&&x.date===date);idx>=0?state.updates[idx]=u:state.updates.push(u)});saveState();document.getElementById('weeklyUpdateMessage').textContent=`Saved weekly update for ${formatDateEU(date)}.`;renderAll()}
+function randomActiveMembers(count=3,excludeId=null){
+ return [...activeMembers()]
+  .filter(m=>m.id!==excludeId)
+  .sort(()=>Math.random()-0.5)
+  .slice(0,count);
+}
+function renderMembers(){const q=document.getElementById('memberSearch')?.value.toLowerCase().trim()||'',members=q?state.members.filter(m=>`${m.psn} ${m.country}`.toLowerCase().includes(q)):randomActiveMembers(3,selectedMemberId);document.getElementById('membersGrid').innerHTML=members.map(m=>`<div class="member-card" onclick="selectMember('${m.id}')"><div class="player-line"><img class="avatar" src="${m.avatar||defaultAvatar(m.psn)}"><img class="flag" src="${getFlagUrl(m.country)}"><div><div class="psn">${m.psn}</div><div class="small">${memberStatusLabel(m.status)} · Joined ${formatDateEU(m.joinDate)}${formatDateEU(m.leftDate)?' · Left '+formatDateEU(m.leftDate):''}</div></div></div></div>`).join('')||'<div class="note">No active members to show. Use search to find others.</div>'}
+function selectMember(id){
+ selectedMemberId=id;
+ profileScope='overall';
+ renderMemberProfile();
+
+ // Refresh the random member suggestions whenever a new profile is viewed.
+ const search=document.getElementById('memberSearch');
+ if(search&&!search.value.trim())renderMembers();
+}
+function goToMember(id){
+ selectedMemberId=id;
+ profileScope='overall';
+ showView('membersView',[...document.querySelectorAll('.tab')].find(t=>t.textContent.trim()==='Members'));
+ renderMemberProfile();
+
+ const search=document.getElementById('memberSearch');
+ if(search&&!search.value.trim())renderMembers();
+
+ setTimeout(()=>document.getElementById('memberProfilePanel')?.scrollIntoView({behavior:'smooth'}),50);
+}
+function renderMemberProfile(){const m=state.members.find(x=>x.id===selectedMemberId)||state.members[0],panel=document.getElementById('memberProfilePanel');if(!m){panel.innerHTML='<div class="note">Select a member.</div>';return}const stats=getMemberStats(m,profileScope),plats=sortPlatinumsByDateAndOrder(state.platinums.filter(p=>p.memberId===m.id&&(profileScope==='overall'||p.date.startsWith(profileScope))));panel.innerHTML=`<div class="player-line" style="align-items:flex-start;gap:18px"><img class="avatar large" src="${m.avatar||defaultAvatar(m.psn)}"><div><h2 style="margin:0">${m.psn}</h2><div class="player-line" style="margin-top:8px"><img class="flag" src="${getFlagUrl(m.country)}"><span class="small">${m.country} · Joined ${formatDateEU(m.joinDate)} · ${memberStatusLabel(m.status)}${(m.status==='left'||m.status==='inactive')&&formatDateEU(m.leftDate)?' · '+memberStatusLabel(m.status)+' '+formatDateEU(m.leftDate):''}</span></div><div class="actions"><button class="${profileScope==='overall'?'tab active':'tab'}" onclick="setProfileScope('overall')">Overall</button>${getYears().filter(y=>memberHasStatsInYear(m.id,y)).map(y=>`<button class="${profileScope===y?'tab active':'tab'}" onclick="setProfileScope('${y}')">${y}</button>`).join('')}</div></div></div><div class="mini-grid" style="margin-top:16px"><div class="mini-card"><div class="label">Score</div><div class="value">${format(stats.score)}</div></div><div class="mini-card"><div class="label">Avg Platinum Rarity</div><div class="value">${rarityBadge(stats.avgRarity)}</div></div><div class="mini-card"><div class="label">Total Trophies</div><div class="value green">${format(trophyTotal(stats.stats))}</div></div><div class="mini-card"><div class="label">Trophies / Day</div><div class="value gold">${stats.trophiesPerDay.toFixed(1)}</div></div></div><div class="mini-grid" style="margin-top:12px"><div class="mini-card"><div class="label">Bronze</div><div class="value bronze">${format(stats.stats.bronze)}</div></div><div class="mini-card"><div class="label">Silver</div><div class="value silver">${format(stats.stats.silver)}</div></div><div class="mini-card"><div class="label">Gold</div><div class="value gold">${format(stats.stats.gold)}</div></div><div class="mini-card"><div class="label">Platinums</div><div class="value platinum">${format(stats.stats.platinum)}</div></div></div><h3>Trophies Over Time</h3><canvas id="memberTrophyProgressChart" height="240"></canvas><div class="note">Overall shows cumulative trophies earned since joining. Labels show trophies earned that year. Year tabs show weekly progress from 0 inside that year.</div><h3>Platinum Rarity Graph</h3><canvas id="memberRarityChart" height="240"></canvas><div class="note">Blue = each platinum. Green = running average.</div><h3>Platinums</h3><div style="overflow-x:auto"><table><thead><tr><th>#</th><th>Date</th><th>Game</th><th>Rarity</th><th>Order</th></tr></thead><tbody>${plats.map((p,i)=>`<tr><td>${i+1}</td><td>${formatDateEU(p.date)}</td><td>${gameWithPenaltyIcon(p)}</td><td>${rarityBadge(Number(p.rarity))}</td><td>${platinumMoveButtons(p)}</td></tr>`).join('')||'<tr><td colspan="5" class="note">No platinums.</td></tr>'}</tbody></table></div><h3>Year Baselines</h3><div style="overflow-x:auto"><table><thead><tr><th>Year</th><th>Bronze</th><th>Silver</th><th>Gold</th><th>Platinums</th></tr></thead><tbody>${Object.entries(m.baselines||{}).map(([y,b])=>`<tr><td>${y}</td><td>${b.bronze}</td><td>${b.silver}</td><td>${b.gold}</td><td>${b.platinum}</td></tr>`).join('')||'<tr><td colspan="5" class="note">No baselines.</td></tr>'}</tbody></table></div>`;requestAnimationFrame(()=>{drawTrophyProgressChart(m.id,profileScope);drawRarityChart(m.id,profileScope)})}
+function drawTrophyProgressChart(id,scope='overall'){
+ const c=document.getElementById('memberTrophyProgressChart');
+ if(!c)return;
+ const member=state.members.find(m=>m.id===id);
+ let points=[];
+
+ if(scope==='overall'){
+  const years=getYears().slice().sort((a,b)=>a.localeCompare(b));
+  let runningTotal=0;
+
+  // Start the overall graph at 0 from the member join date.
+  points.push({
+   date:member?.joinDate||'Joined',
+   label:'Joined',
+   value:0,
+   yearlyGain:0
+  });
+
+  years.forEach(year=>{
+   const updates=state.updates
+    .filter(u=>u.memberId===id&&u.date.startsWith(year))
+    .sort((a,b)=>a.date.localeCompare(b.date));
+
+   if(!updates.length)return;
+
+   const latest=updates.at(-1);
+   const base=getBaseline(member,year);
+   const yearlyGain=trophyTotal(subtractStats(latest,base));
+
+   runningTotal+=Math.max(0,yearlyGain);
+
+   points.push({
+    date:year,
+    label:year,
+    value:runningTotal,
+    yearlyGain:Math.max(0,yearlyGain)
+   });
+  });
+ }else{
+  const base=getBaseline(member,scope);
+  const yearStart=member?.joinDate?.startsWith(scope)?member.joinDate:`${scope}-01-01`;
+
+  points.push({
+   date:yearStart,
+   label:'Start',
+   value:0,
+   weeklyGain:0
+  });
+
+  const filteredUpdates=state.updates
+   .filter(u=>u.memberId===id&&u.date.startsWith(scope))
+   .sort((a,b)=>a.date.localeCompare(b.date));
+
+  filteredUpdates.forEach(u=>{
+   points.push({
+    date:u.date,
+    label:formatDateEU(u.date).slice(0,5),
+    value:Math.max(0,trophyTotal(subtractStats(u,base)))
+   });
+  });
+ }
+
+ const ctx=c.getContext('2d'),rect=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1,h=240,pad=34;
+ const width=Math.max(rect.width,300);
+ c.width=width*dpr;c.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,width,h);
+
+ ctx.strokeStyle='rgba(255,255,255,.15)';
+ ctx.beginPath();
+ ctx.moveTo(pad,h-pad);
+ ctx.lineTo(width-pad,h-pad);
+ ctx.stroke();
+
+ if(points.length<=1){
+  ctx.fillStyle='rgba(245,249,255,.8)';
+  ctx.fillText(scope==='overall'?'No yearly trophy data yet':`No weekly updates for ${scope} yet`,pad,h/2);
+  return;
+ }
+
+ const values=points.map(p=>p.value);
+ const min=0;
+ const rawMax=Math.max(...values);
+ const max=rawMax<=0?1:Math.ceil(rawMax/100)*100;
+ const range=max-min||1;
+
+ // grid
+ ctx.strokeStyle='rgba(255,255,255,.10)';
+ ctx.lineWidth=1;
+ Array.from({length:5},(_,i)=>Math.round((max/4)*i)).forEach(v=>{
+  const y=h-pad-(v/range)*(h-pad*2);
+  ctx.beginPath();
+  ctx.moveTo(pad,y);
+  ctx.lineTo(width-pad,y);
+  ctx.stroke();
+  ctx.fillStyle='rgba(159,182,208,.72)';
+  ctx.font='11px Arial';
+  ctx.textAlign='right';
+  ctx.fillText(format(v),pad-8,y+4);
+ });
+
+ const plotted=points.map((p,i)=>({
+  x:pad+(i/Math.max(points.length-1,1))*(width-pad*2),
+  y:h-pad-((p.value-min)/range)*(h-pad*2),
+  value:p.value,
+  date:p.date,
+  label:p.label,
+  yearlyGain:p.yearlyGain
+ }));
+
+ ctx.strokeStyle='#79e7ac';
+ ctx.lineWidth=3;
+ ctx.shadowColor='rgba(121,231,172,.35)';
+ ctx.shadowBlur=6;
+ ctx.beginPath();
+ plotted.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));
+ ctx.stroke();
+ ctx.shadowBlur=0;
+
+ plotted.forEach((p,i)=>{
+  ctx.fillStyle=i===0?'rgba(159,182,208,.9)':'#7cd8ff';
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,i===0?4:5,0,Math.PI*2);
+  ctx.fill();
+
+  ctx.fillStyle='rgba(245,249,255,.9)';
+  ctx.font='12px Arial';
+  ctx.textAlign='center';
+
+  const topLabel=scope==='overall'&&i>0&&p.yearlyGain!==undefined
+   ? `+${format(p.yearlyGain)}`
+   : format(p.value);
+
+  ctx.fillText(topLabel,p.x,p.y-10);
+  ctx.fillStyle='rgba(159,182,208,.9)';
+  ctx.fillText(scope==='overall'?p.label:formatDateEU(p.date).slice(0,5),p.x,h-10);
+ });
+}
+function ensureChartTooltip(){
+ let tip=document.getElementById('chartTooltip');
+ if(!tip){
+  tip=document.createElement('div');
+  tip.id='chartTooltip';
+  tip.className='chart-tooltip';
+  document.body.appendChild(tip);
+ }
+ return tip;
+}
+function attachRarityHover(canvas,points,avgPoints){
+ const tip=ensureChartTooltip();
+ canvas.onmousemove=(event)=>{
+  const rect=canvas.getBoundingClientRect();
+  const x=event.clientX-rect.left;
+  const y=event.clientY-rect.top;
+  const all=[...points,...avgPoints];
+  let nearest=null;
+  let best=9999;
+  all.forEach(p=>{
+   const d=Math.hypot(p.x-x,p.y-y);
+   if(d<best){best=d;nearest=p}
+  });
+  if(!nearest||best>12){
+   tip.style.display='none';
+   return;
+  }
+  tip.innerHTML=nearest.type==='avg'
+   ? `<strong>Running Average</strong><div>${nearest.value.toFixed(1)}%</div><div class="muted">After #${nearest.index+1}</div>`
+   : `<strong>${nearest.game||'Platinum'}</strong><div>${nearest.value.toFixed(1)}%</div><div class="muted">${formatDateEU(nearest.date)} · #${nearest.index+1}</div>`;
+  tip.style.left=(event.clientX+14)+'px';
+  tip.style.top=(event.clientY+14)+'px';
+  tip.style.display='block';
+ };
+ canvas.onmouseleave=()=>{tip.style.display='none'};
+}
+function drawRarityChart(id,scope='overall'){
+ const c=document.getElementById('memberRarityChart');
+ if(!c)return;
+
+ const plats=sortPlatinumsByDateAndOrder(
+  state.platinums.filter(p=>
+   p.memberId===id &&
+   (scope==='overall'||p.date.startsWith(scope)) &&
+   Number(p.rarity)>0
+  )
+ );
+
+ const ctx=c.getContext('2d'),
+       rect=c.getBoundingClientRect(),
+       dpr=window.devicePixelRatio||1,
+       h=240,
+       pad=34;
+
+ const width=Math.max(rect.width,300);
+
+ c.width=width*dpr;
+ c.height=h*dpr;
+ ctx.scale(dpr,dpr);
+ ctx.clearRect(0,0,width,h);
+
+ if(!plats.length){
+  ctx.fillStyle='rgba(245,249,255,.8)';
+  ctx.textAlign='left';
+  ctx.fillText('No platinums yet',pad,h/2);
+  return;
+ }
+
+ const values=plats.map(p=>Number(p.rarity));
+ const avgs=values.map((_,i)=>
+  values.slice(0,i+1).reduce((a,b)=>a+b,0)/(i+1)
+ );
+
+ const highest=Math.max(...values,...avgs);
+ const min=0;
+ const max=highest<25 ? Math.max(5,Math.min(25,Math.ceil((highest+2)/5)*5)) : 100;
+ const range=max-min||1;
+
+ // grid after scale is known
+ ctx.strokeStyle='rgba(255,255,255,.10)';
+ ctx.lineWidth=1;
+ Array.from({length:5},(_,i)=>Math.round((max/4)*i)).forEach(v=>{
+  const y=h-pad-(v/range)*(h-pad*2);
+  ctx.beginPath();
+  ctx.moveTo(pad,y);
+  ctx.lineTo(width-pad,y);
+  ctx.stroke();
+  ctx.fillStyle='rgba(159,182,208,.72)';
+  ctx.font='11px Arial';
+  ctx.textAlign='right';
+  ctx.fillText(`${v}%`,pad-8,y+4);
+ });
+
+ const pt=(v,i,l)=>({
+  x:pad+(i/Math.max(l.length-1,1))*(width-pad*2),
+  y:h-pad-((v-min)/range)*(h-pad*2),
+  value:v,
+  index:i
+ });
+
+ const rarityPoints=values.map((v,i)=>({
+  ...pt(v,i,values),
+  type:'plat',
+  game:plats[i].game,
+  date:plats[i].date
+ }));
+
+ const avgPoints=avgs.map((v,i)=>({
+  ...pt(v,i,avgs),
+  type:'avg'
+ }));
+
+ // very faint platinum path
+ ctx.strokeStyle='rgba(124,216,255,.12)';
+ ctx.lineWidth=1;
+ ctx.beginPath();
+ rarityPoints.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));
+ ctx.stroke();
+
+ // dots first
+ rarityPoints.forEach((p,i)=>{
+  const rarity=Number(values[i]);
+  let radius=2.4;
+  let color='rgba(124,216,255,.75)';
+
+  if(rarity<0.3){
+   radius=5.5;
+   color='#ffcf57';
+  }
+
+  if(rarity>90){
+   radius=5.5;
+   color='#ff7c7c';
+  }
+
+  ctx.fillStyle=color;
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,radius,0,Math.PI*2);
+  ctx.fill();
+ });
+
+ // running average line drawn on top
+ ctx.shadowColor='rgba(121,231,172,.55)';
+ ctx.shadowBlur=8;
+ ctx.strokeStyle='#79e7ac';
+ ctx.lineWidth=3;
+ ctx.beginPath();
+ avgPoints.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));
+ ctx.stroke();
+ ctx.shadowBlur=0;
+
+ // average line endpoint label
+ const finalAvg=avgPoints.at(-1);
+ if(finalAvg){
+  ctx.fillStyle='#79e7ac';
+  ctx.font='bold 12px Arial';
+  ctx.textAlign='left';
+  ctx.fillText(`${finalAvg.value.toFixed(1)}%`,Math.min(finalAvg.x+10,width-pad-38),finalAvg.y+4);
+
+  ctx.strokeStyle='rgba(121,231,172,.65)';
+  ctx.lineWidth=1;
+  ctx.beginPath();
+  ctx.arc(finalAvg.x,finalAvg.y,5,0,Math.PI*2);
+  ctx.stroke();
+ }
+
+ // sparse bottom labels
+ const labelStep=Math.max(1,Math.floor(plats.length/10));
+ rarityPoints.forEach((p,i)=>{
+  if(i%labelStep!==0 && i!==plats.length-1)return;
+  ctx.fillStyle='rgba(159,182,208,.75)';
+  ctx.font='11px Arial';
+  ctx.textAlign='center';
+  ctx.fillText(`#${i+1}`,p.x,h-10);
+ });
+
+ attachRarityHover(c,rarityPoints,avgPoints);
+}
+function getRareHunterRankings(){
+ const last90=new Date(Date.now()-90*24*60*60*1000);
+
+ return activeMembers().map(m=>{
+  const plats=sortPlatinumsByDateAndOrder(
+   state.platinums.filter(p=>p.memberId===m.id&&new Date(p.date)>=last90&&Number(p.rarity)>0),
+   false
+  );
+
+  if(plats.length<3)return null;
+
+  const avg=plats.reduce((s,p)=>s+Number(p.rarity||0),0)/plats.length;
+
+  return {member:m,avg,plats};
+ }).filter(Boolean).sort((a,b)=>a.avg-b.avg||b.plats.length-a.plats.length);
+}
+
+function getRareHunterData(){
+ const rankings=getRareHunterRankings();
+ return rankings[0]||{member:null,avg:null,plats:[]};
+}
+
+function goToRareHunterDetails(){
+ document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+ document.getElementById('rareHunterView').classList.add('active');
+ requestAnimationFrame(()=>renderRareHunterDetails());
+}
+function toggleRareHunterPlats(id){
+ const row=document.getElementById(`rareHunterPlats-${id}`);
+ if(!row)return;
+ row.style.display=row.style.display==='none'?'table-row':'none';
+}
+
+function displayRareHunterGraph(id){
+ selectedRareHunterId=id;
+ renderRareHunterDetails();
+}
+
+function renderRareHunterDetails(){
+ const rankings=getRareHunterRankings();
+ const winner=rankings[0]||{member:null,avg:null,plats:[]};
+ const summary=document.getElementById('rareHunterSummary');
+ const rows=document.getElementById('rareHunterRows');
+
+ if(!rankings.length){
+  selectedRareHunterId=null;
+  if(summary)summary.textContent='No active member qualifies yet. Rare Hunter requires at least 3 platinums in the last 90 days.';
+  if(rows)rows.innerHTML='<tr><td colspan="5" class="note">No qualifying Rare Hunter yet.</td></tr>';
+  drawRareHunterChart([]);
+  return;
+ }
+
+ if(!selectedRareHunterId || !rankings.some(r=>r.member.id===selectedRareHunterId)){
+  selectedRareHunterId=winner.member.id;
+ }
+
+ const graphPlayer=rankings.find(r=>r.member.id===selectedRareHunterId)||winner;
+
+ if(summary)summary.innerHTML=`<strong>${winner.member.psn}</strong> is currently Rare Hunter with <span class="gold">${winner.avg.toFixed(1)}%</span> average rarity across ${winner.plats.length} platinum${winner.plats.length===1?'':'s'}. <span class="small">Graph showing: ${graphPlayer.member.psn}</span>`;
+
+ if(rows){
+  rows.innerHTML=rankings.map((r,i)=>{
+   const detailsRows=r.plats.map((p,idx)=>{
+    const pen=Number(p.penaltyPoints||0)>0?`${p.penaltyType||'Other'} (-${p.penaltyPoints})`:'-';
+    return `<tr><td>${idx+1}</td><td>${formatDateEU(p.date)}</td><td>${gameWithPenaltyIcon(p)}</td><td>${rarityBadge(Number(p.rarity))}</td><td class="${Number(p.penaltyPoints||0)>0?'red':'small'}">${pen}</td></tr>`;
+   }).join('');
+
+   const isGraph=r.member.id===selectedRareHunterId;
+
+   return `<tr>
+    <td><div class="rank">${i+1}</div></td>
+    <td>
+ <div class="player-line">
+  <img class="avatar" src="${r.member.avatar||defaultAvatar(r.member.psn)}">
+  <img class="flag" src="${getFlagUrl(r.member.country)}">
+  <div><button class="link-button" onclick="goToMember('${r.member.id}')">${r.member.psn}</button></div>
+ </div>
+</td>
+    <td>${rarityBadge(r.avg)}</td>
+    <td class="center">${r.plats.length}</td>
+    <td>
+     <button onclick="toggleRareHunterPlats('${r.member.id}')">View Platinums</button>
+     <button class="${isGraph?'tab active':''}" onclick="displayRareHunterGraph('${r.member.id}')">${isGraph?'Showing Graph':'Display Graph'}</button>
+    </td>
+   </tr>
+   <tr id="rareHunterPlats-${r.member.id}" style="display:none">
+    <td colspan="5">
+     <div style="overflow-x:auto;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:12px">
+      <table>
+       <thead><tr><th>#</th><th>Date</th><th>Game</th><th>Rarity</th><th>Penalty</th></tr></thead>
+       <tbody>${detailsRows}</tbody>
+      </table>
+     </div>
+    </td>
+   </tr>`;
+  }).join('');
+ }
+
+ drawRareHunterChart(graphPlayer.plats);
+}
+
+function drawRareHunterChart(plats){
+ const c=document.getElementById('rareHunterChart');
+ if(!c)return;
+ const ctx=c.getContext('2d'),rect=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1,h=260,pad=38,width=Math.max(rect.width,320);
+ c.width=width*dpr;c.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,width,h);
+
+ if(!plats.length){
+  ctx.fillStyle='rgba(245,249,255,.8)';
+  ctx.fillText('No Rare Hunter chart data yet',pad,h/2);
+  return;
+ }
+
+ const values=plats.map(p=>Number(p.rarity));
+ const avgs=values.map((_,i)=>values.slice(0,i+1).reduce((a,b)=>a+b,0)/(i+1));
+ const highest=Math.max(...values,...avgs);
+ const min=0,max=highest<25?Math.max(5,Math.min(25,Math.ceil((highest+2)/5)*5)):100,range=max-min||1;
+
+ ctx.strokeStyle='rgba(255,255,255,.10)';
+ ctx.lineWidth=1;
+ Array.from({length:5},(_,i)=>Math.round((max/4)*i)).forEach(v=>{
+  const y=h-pad-(v/range)*(h-pad*2);
+  ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(width-pad,y);ctx.stroke();
+  ctx.fillStyle='rgba(159,182,208,.72)';ctx.font='11px Arial';ctx.textAlign='right';ctx.fillText(`${v}%`,pad-8,y+4);
+ });
+
+ const pt=(v,i,l)=>({x:pad+(i/Math.max(l.length-1,1))*(width-pad*2),y:h-pad-((v-min)/range)*(h-pad*2),value:v,index:i});
+ const rarityPoints=values.map((v,i)=>({...pt(v,i,values),type:'plat',game:plats[i].game,date:plats[i].date}));
+ const avgPoints=avgs.map((v,i)=>({...pt(v,i,avgs),type:'avg'}));
+
+ ctx.strokeStyle='rgba(124,216,255,.12)';
+ ctx.lineWidth=1;
+ ctx.beginPath();
+ rarityPoints.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));
+ ctx.stroke();
+
+ rarityPoints.forEach((p,i)=>{
+  const rarity=Number(values[i]);
+  let radius=2.6,color='rgba(124,216,255,.75)';
+  if(rarity<0.3){radius=5.5;color='#ffcf57'}
+  if(rarity>90){radius=5.5;color='#ff7c7c'}
+  ctx.fillStyle=color;ctx.beginPath();ctx.arc(p.x,p.y,radius,0,Math.PI*2);ctx.fill();
+ });
+
+ ctx.shadowColor='rgba(121,231,172,.55)';
+ ctx.shadowBlur=8;
+ ctx.strokeStyle='#79e7ac';
+ ctx.lineWidth=3;
+ ctx.beginPath();
+ avgPoints.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));
+ ctx.stroke();
+ ctx.shadowBlur=0;
+
+ const finalAvg=avgPoints.at(-1);
+ if(finalAvg){
+  ctx.fillStyle='#79e7ac';ctx.font='bold 12px Arial';ctx.textAlign='left';
+  ctx.fillText(`${finalAvg.value.toFixed(1)}%`,Math.min(finalAvg.x+10,width-pad-38),finalAvg.y+4);
+ }
+
+ const tip=ensureChartTooltip();
+ c.onmousemove=(event)=>{
+  const rect=c.getBoundingClientRect(),x=event.clientX-rect.left,y=event.clientY-rect.top;
+  const all=[...rarityPoints,...avgPoints];
+  let nearest=null,best=9999;
+  all.forEach(p=>{const d=Math.hypot(p.x-x,p.y-y);if(d<best){best=d;nearest=p}});
+  if(!nearest||best>12){tip.style.display='none';return}
+  tip.innerHTML=nearest.type==='avg'
+   ? `<strong>Running Average</strong><div>${nearest.value.toFixed(1)}%</div><div class="muted">After #${nearest.index+1}</div>`
+   : `<strong>${nearest.game||'Platinum'}</strong><div>${nearest.value.toFixed(1)}%</div><div class="muted">${formatDateEU(nearest.date)} · #${nearest.index+1}</div>`;
+  tip.style.left=(event.clientX+14)+'px';tip.style.top=(event.clientY+14)+'px';tip.style.display='block';
+ };
+ c.onmouseleave=()=>{tip.style.display='none'};
+}
+function goToCommunityRarity(){
+ document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+ const scope=document.getElementById('leaderboardScope')?.value||'overall';
+ const status=document.getElementById('leaderboardStatus')?.value||'active';
+ const communityScope=document.getElementById('communityRarityScope');
+ const communityStatus=document.getElementById('communityRarityStatus');
+ if(communityScope)communityScope.value=scope;
+ if(communityStatus)communityStatus.value=status;
+ document.getElementById('communityRarityView').classList.add('active');
+ requestAnimationFrame(()=>{drawCommunityRarityChart();drawCompareRarityChart();});
+}
+
+function drawCompareRarityChart(){
+ const c=document.getElementById('compareRarityChart');
+ if(!c)return;
+
+ const scope=document.getElementById('compareRarityScope')?.value||'overall';
+ const ids=[1,2,3,4].map(i=>document.getElementById(`compareRarityMember${i}`)?.value).filter(Boolean);
+ const uniqueIds=[...new Set(ids)];
+
+ const ctx=c.getContext('2d'),rect=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1,h=300,pad=42,width=Math.max(rect.width,320);
+ c.width=width*dpr;c.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,width,h);
+
+ if(!uniqueIds.length){
+  ctx.fillStyle='rgba(245,249,255,.8)';
+  ctx.textAlign='left';
+  ctx.fillText('Select 2–4 players to compare rarity.',pad,h/2);
+  return;
+ }
+
+ const series=uniqueIds.map((id,seriesIndex)=>{
+  const member=state.members.find(m=>m.id===id);
+  const plats=sortPlatinumsByDateAndOrder(
+   state.platinums.filter(p=>p.memberId===id&&(scope==='overall'||p.date.startsWith(scope))&&Number(p.rarity)>0),
+   false
+  );
+  const values=plats.map(p=>Number(p.rarity));
+  const avgs=values.map((_,i)=>values.slice(0,i+1).reduce((a,b)=>a+b,0)/(i+1));
+  return {id,name:member?.psn||'Unknown',plats,values,avgs,seriesIndex};
+ }).filter(s=>s.avgs.length);
+
+ if(!series.length){
+  ctx.fillStyle='rgba(245,249,255,.8)';
+  ctx.textAlign='left';
+  ctx.fillText('Selected players have no rarity data for this scope.',pad,h/2);
+  return;
+ }
+
+ // Dynamic zoom is based only on running average values.
+ // Individual platinum outliers still show in hover, but don't force the graph to zoom out.
+ const avgOnlyValues=series.flatMap(s=>s.avgs);
+ const highest=Math.max(...avgOnlyValues);
+ const min=0;
+ let max;
+ if(highest<=1)max=1;
+ else if(highest<=5)max=5;
+ else if(highest<=10)max=10;
+ else if(highest<=15)max=15;
+ else if(highest<=25)max=25;
+ else max=Math.ceil(highest/10)*10;
+ const range=max-min||1;
+
+ // X axis is based on platinum number, not stretched per player.
+ const maxCount=Math.max(...series.map(s=>s.avgs.length));
+ const xFor=(i)=>pad+(i/Math.max(maxCount-1,1))*(width-pad*2);
+ const yFor=(v)=>h-pad-((v-min)/range)*(h-pad*2);
+
+ ctx.strokeStyle='rgba(255,255,255,.10)';
+ ctx.lineWidth=1;
+ Array.from({length:5},(_,i)=>Number((max/4*i).toFixed(max<=5?1:0))).forEach(v=>{
+  const y=yFor(v);
+  ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(width-pad,y);ctx.stroke();
+  ctx.fillStyle='rgba(159,182,208,.72)';ctx.font='11px Arial';ctx.textAlign='right';ctx.fillText(`${v}%`,pad-8,y+4);
+ });
+
+ ctx.strokeStyle='rgba(255,255,255,.15)';
+ ctx.beginPath();ctx.moveTo(pad,h-pad);ctx.lineTo(width-pad,h-pad);ctx.stroke();
+
+ const labelCount=Math.min(6,maxCount);
+ for(let i=0;i<labelCount;i++){
+  const n=Math.round(1+(i/Math.max(labelCount-1,1))*(maxCount-1));
+  const x=xFor(n-1);
+  ctx.fillStyle='rgba(159,182,208,.75)';
+  ctx.font='11px Arial';
+  ctx.textAlign='center';
+  ctx.fillText(`#${n}`,x,h-10);
+ }
+
+ const palette=['#79e7ac','#7cd8ff','#ffcf57','#c084fc'];
+ const hoverPoints=[];
+
+ series.forEach((s,si)=>{
+  const color=palette[si%palette.length];
+
+  const avgPts=s.avgs.map((v,i)=>({
+   x:xFor(i),
+   y:yFor(v),
+   value:v,
+   index:i,
+   name:s.name,
+   game:s.plats[i]?.game,
+   date:s.plats[i]?.date,
+   rarity:s.values[i],
+   color,
+   type:'avg'
+  }));
+
+  // Running average line only.
+  ctx.strokeStyle=color;
+  ctx.lineWidth=3;
+  ctx.shadowColor=color;
+  ctx.shadowBlur=5;
+  ctx.beginPath();
+  avgPts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));
+  ctx.stroke();
+  ctx.shadowBlur=0;
+
+  // Small invisible-ish hover anchors on the line, no visible game dots.
+  avgPts.forEach((p,i)=>{
+   const isEnd=i===avgPts.length-1;
+   if(isEnd){
+    ctx.fillStyle=color;
+    ctx.beginPath();ctx.arc(p.x,p.y,5,0,Math.PI*2);ctx.fill();
+   }
+   hoverPoints.push(p);
+  });
+
+  const last=avgPts.at(-1);
+  if(last){
+   ctx.fillStyle=color;
+   ctx.font='bold 12px Arial';
+   ctx.textAlign='left';
+   ctx.fillText(`${s.name} · ${last.value.toFixed(1)}%`,Math.min(last.x+9,width-pad-130),last.y+4);
+  }
+ });
+
+ // Legend
+ let lx=pad,ly=18;
+ series.forEach((s,si)=>{
+  const color=palette[si%palette.length];
+  const finalAvg=s.avgs.at(-1);
+  ctx.fillStyle=color;ctx.beginPath();ctx.arc(lx,ly-4,5,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='rgba(245,249,255,.9)';
+  ctx.font='12px Arial';
+  ctx.textAlign='left';
+  ctx.fillText(`${s.name} (${s.avgs.length} plats · ${finalAvg.toFixed(1)}%)`,lx+10,ly);
+  lx += Math.min(230, 120 + s.name.length*7);
+ });
+
+ const tip=ensureChartTooltip();
+ c.onmousemove=(event)=>{
+  const rect=c.getBoundingClientRect(),x=event.clientX-rect.left,y=event.clientY-rect.top;
+  let nearest=null,best=9999;
+  hoverPoints.forEach(p=>{const d=Math.hypot(p.x-x,p.y-y);if(d<best){best=d;nearest=p}});
+  if(!nearest||best>13){tip.style.display='none';return}
+  tip.innerHTML=`<strong>${nearest.name} · Running Average</strong><div>Avg: ${nearest.value.toFixed(1)}%</div><div>Game: ${nearest.game||'Platinum'} · ${Number(nearest.rarity).toFixed(1)}%</div><div class="muted">#${nearest.index+1}${nearest.date?' · '+formatDateEU(nearest.date):''}</div>`;
+  tip.style.left=(event.clientX+14)+'px';tip.style.top=(event.clientY+14)+'px';tip.style.display='block';
+ };
+ c.onmouseleave=()=>{tip.style.display='none'};
+}
+
+function drawCommunityRarityChart(){
+ const c=document.getElementById('communityRarityChart');
+ if(!c)return;
+ const scope=document.getElementById('communityRarityScope')?.value||'overall';
+ const status=document.getElementById('communityRarityStatus')?.value||'active';
+ const allowedMembers=new Set(membersByStatus(status).map(m=>m.id));
+ const scopeIsPreset=['last30days','last90days','last15','last30','last90'].includes(scope);
+ let plats=state.platinums.filter(p=>allowedMembers.has(p.memberId)&&(scope==='overall'||scopeIsPreset||p.date.startsWith(scope))&&Number(p.rarity)>0);
+ const name=id=>state.members.find(m=>m.id===id)?.psn||'Unknown';
+
+ // Community rarity graph is always drawn oldest-to-newest.
+ if(scope==='last30days'||scope==='last90days'){
+  const days=scope==='last30days'?30:90;
+  const cutoff=new Date(Date.now()-days*24*60*60*1000);
+  plats=plats.filter(p=>new Date(p.date)>=cutoff);
+  plats=sortPlatinumsByDateAndOrder(plats,false);
+ }else if(scope==='last15'||scope==='last30'||scope==='last90'){
+  const count=scope==='last15'?15:scope==='last30'?30:90;
+  plats=sortPlatinumsByDateAndOrder(plats,true).slice(0,count);
+  plats=sortPlatinumsByDateAndOrder(plats,false);
+ }else{
+  plats=sortPlatinumsByDateAndOrder(plats,false);
+ }
+
+ const ctx=c.getContext('2d'),rect=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1,h=280,pad=38,width=Math.max(rect.width,320);
+ c.width=width*dpr;c.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,width,h);
+
+ if(!plats.length){
+  ctx.fillStyle='rgba(245,249,255,.8)';
+  ctx.fillText('No community platinums for this scope yet',pad,h/2);
+  return;
+ }
+
+ const values=plats.map(p=>Number(p.rarity));
+ const avgs=values.map((_,i)=>values.slice(0,i+1).reduce((a,b)=>a+b,0)/(i+1));
+ const highest=Math.max(...values,...avgs);
+ const min=0,max=highest<25?Math.max(5,Math.min(25,Math.ceil((highest+2)/5)*5)):100,range=max-min||1;
+
+ ctx.strokeStyle='rgba(255,255,255,.10)';ctx.lineWidth=1;
+ Array.from({length:5},(_,i)=>Math.round((max/4)*i)).forEach(v=>{
+  const y=h-pad-(v/range)*(h-pad*2);
+  ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(width-pad,y);ctx.stroke();
+  ctx.fillStyle='rgba(159,182,208,.72)';ctx.font='11px Arial';ctx.textAlign='right';ctx.fillText(`${v}%`,pad-8,y+4);
+ });
+
+ const pt=(v,i,l)=>({x:pad+(i/Math.max(l.length-1,1))*(width-pad*2),y:h-pad-((v-min)/range)*(h-pad*2),value:v,index:i});
+ const rarityPoints=values.map((v,i)=>({...pt(v,i,values),type:'plat',game:plats[i].game,date:plats[i].date,member:name(plats[i].memberId)}));
+ const avgPoints=avgs.map((v,i)=>({...pt(v,i,avgs),type:'avg'}));
+
+ ctx.strokeStyle='rgba(124,216,255,.12)';ctx.lineWidth=1;ctx.beginPath();
+ rarityPoints.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();
+
+ rarityPoints.forEach((p,i)=>{
+  const rarity=Number(values[i]);
+  let radius=2.3,color='rgba(124,216,255,.72)';
+  if(rarity<0.3){radius=5.5;color='#ffcf57'}
+  if(rarity>90){radius=5.5;color='#ff7c7c'}
+  ctx.fillStyle=color;ctx.beginPath();ctx.arc(p.x,p.y,radius,0,Math.PI*2);ctx.fill();
+ });
+
+ ctx.shadowColor='rgba(121,231,172,.55)';ctx.shadowBlur=8;ctx.strokeStyle='#79e7ac';ctx.lineWidth=3;ctx.beginPath();
+ avgPoints.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();ctx.shadowBlur=0;
+
+ const finalAvg=avgPoints.at(-1);
+ if(finalAvg){
+  ctx.fillStyle='#79e7ac';ctx.font='bold 12px Arial';ctx.textAlign='left';
+  ctx.fillText(`${finalAvg.value.toFixed(1)}%`,Math.min(finalAvg.x+10,width-pad-38),finalAvg.y+4);
+ }
+
+ const labelStep=Math.max(1,Math.floor(plats.length/10));
+ rarityPoints.forEach((p,i)=>{
+  if(i%labelStep!==0&&i!==plats.length-1)return;
+  ctx.fillStyle='rgba(159,182,208,.75)';ctx.font='11px Arial';ctx.textAlign='center';ctx.fillText(`#${i+1}`,p.x,h-10);
+ });
+
+ const tip=ensureChartTooltip();
+ c.onmousemove=(event)=>{
+  const rect=c.getBoundingClientRect(),x=event.clientX-rect.left,y=event.clientY-rect.top;
+  const all=[...rarityPoints,...avgPoints];
+  let nearest=null,best=9999;
+  all.forEach(p=>{const d=Math.hypot(p.x-x,p.y-y);if(d<best){best=d;nearest=p}});
+  if(!nearest||best>12){tip.style.display='none';return}
+  tip.innerHTML=nearest.type==='avg'
+   ? `<strong>Community Running Average</strong><div>${nearest.value.toFixed(1)}%</div><div class="muted">After #${nearest.index+1}</div>`
+   : `<strong>${nearest.game||'Platinum'}</strong><div>${nearest.value.toFixed(1)}%</div><div class="muted">${nearest.member} · ${formatDateEU(nearest.date)} · #${nearest.index+1}</div>`;
+  tip.style.left=(event.clientX+14)+'px';tip.style.top=(event.clientY+14)+'px';tip.style.display='block';
+ };
+ c.onmouseleave=()=>{tip.style.display='none'};
+}
+function openMemberForm(id=null){editingMemberId=id;const m=state.members.find(x=>x.id===id);document.getElementById('memberDialogTitle').textContent=m?'Edit Member':'Add Member';document.getElementById('formPsn').value=m?.psn||'';document.getElementById('formCountry').value=m?.country||'NO';document.getElementById('formJoinDate').value=m?.joinDate||today();document.getElementById('formAvatar').value=m?.avatar||'';document.getElementById('formLeftDate').value=m?.leftDate||'';document.getElementById('memberFormMessage').textContent='';document.getElementById('memberDialog').showModal()}
+function saveMemberForm(){const psn=document.getElementById('formPsn').value.trim();if(!psn){document.getElementById('memberFormMessage').textContent='PSN ID is required.';return}let m=state.members.find(x=>x.id===editingMemberId);if(!m){m={id:uid('member'),psn,country:'NO',avatar:'',joinDate:today(),status:'active',baselines:{}};state.members.push(m)}m.psn=psn;m.country=document.getElementById('formCountry').value.trim().toUpperCase()||'NO';m.joinDate=document.getElementById('formJoinDate').value||today();m.avatar=document.getElementById('formAvatar').value.trim()||defaultAvatar(psn);m.leftDate=document.getElementById('formLeftDate').value||'';m.status=m.leftDate?'left':'active';m.baselines||={};selectedMemberId=m.id;saveState();const dialog=document.getElementById('memberDialog');if(dialog.open)dialog.close();const search=document.getElementById('memberSearch');if(search)search.value=psn;renderAll()}
+function deleteMember(id){
+ const member=state.members.find(m=>m.id===id);
+ if(!member)return;
+ if(!confirm(`Delete ${member.psn}? This removes the member, weekly updates, platinums, and penalties.`))return;
+ state.members=state.members.filter(m=>m.id!==id);
+ state.updates=state.updates.filter(u=>u.memberId!==id);
+ state.platinums=state.platinums.filter(p=>p.memberId!==id);
+ state.penalties=state.penalties.filter(p=>p.memberId!==id);
+ selectedMemberId=state.members[0]?.id||null;
+ saveState();
+ renderAll();
+}
+function markLeft(id){const m=state.members.find(x=>x.id===id);if(!m)return;if(m.status==='left'){m.status='active';delete m.leftDate}else{const d=prompt('Date this member left? (YYYY-MM-DD)',today());m.status='left';m.leftDate=d||today()}saveState();renderAll()}
+function renderSelects(){
+ const opts=activeMembers().map(m=>`<option value="${m.id}">${m.psn}</option>`).join('');
+ document.getElementById('platinumMember').innerHTML=opts;
+ const filterMember=document.getElementById('platinumFilterMember');
+ if(filterMember){
+  const cur=filterMember.value||'all';
+  filterMember.innerHTML='<option value="all">All Members</option>'+state.members.map(m=>`<option value="${m.id}">${m.psn}</option>`).join('');
+  filterMember.value=[...filterMember.options].some(o=>o.value===cur)?cur:'all';
+ }
+ const filterYear=document.getElementById('platinumFilterYear');
+ if(filterYear){
+  const cur=filterYear.value||'all';
+  const years=[...new Set(state.platinums.map(p=>p.date?.slice(0,4)).filter(Boolean))].sort((a,b)=>b.localeCompare(a));
+  filterYear.innerHTML='<option value="all">All Years</option>'+years.map(y=>`<option value="${y}">${y}</option>`).join('');
+  filterYear.value=[...filterYear.options].some(o=>o.value===cur)?cur:'all';
+ }
+ const shameMember=document.getElementById('shameFilterMember');
+ if(shameMember){
+  const cur=shameMember.value||'all';
+  shameMember.innerHTML='<option value="all">All Members</option>'+state.members.map(m=>`<option value="${m.id}">${m.psn}</option>`).join('');
+  shameMember.value=[...shameMember.options].some(o=>o.value===cur)?cur:'all';
+ }
+ const shameYear=document.getElementById('shameFilterYear');
+ if(shameYear){
+  const cur=shameYear.value||'all';
+  const years=[...new Set(penalizedPlatinums().map(p=>p.date?.slice(0,4)).filter(Boolean))].sort((a,b)=>b.localeCompare(a));
+  shameYear.innerHTML='<option value="all">All Years</option>'+years.map(y=>`<option value="${y}">${y}</option>`).join('');
+  shameYear.value=[...shameYear.options].some(o=>o.value===cur)?cur:'all';
+ }
+ const communityScope=document.getElementById('communityRarityScope');
+ if(communityScope){
+  const cur=communityScope.value||'overall';
+  communityScope.innerHTML='<option value="overall">Overall</option><option value="last30days">Last 30 Days</option><option value="last90days">Last 90 Days</option><option value="last15">Last 15 Platinums</option><option value="last30">Last 30 Platinums</option><option value="last90">Last 90 Platinums</option>'+getYears().map(y=>`<option value="${y}">${y}</option>`).join('');
+  communityScope.value=[...communityScope.options].some(o=>o.value===cur)?cur:'overall';
+ }
+ const compareScope=document.getElementById('compareRarityScope');
+ if(compareScope){
+  const cur=compareScope.value||'overall';
+  compareScope.innerHTML='<option value="overall">Overall</option>'+getYears().map(y=>`<option value="${y}">${y}</option>`).join('');
+  compareScope.value=[...compareScope.options].some(o=>o.value===cur)?cur:'overall';
+ }
+ for(let i=1;i<=4;i++){
+  const sel=document.getElementById(`compareRarityMember${i}`);
+  if(sel){
+   const cur=sel.value||'';
+   sel.innerHTML='<option value="">None</option>'+state.members.map(m=>`<option value="${m.id}">${m.psn}</option>`).join('');
+   sel.value=[...sel.options].some(o=>o.value===cur)?cur:'';
+  }
+ }
+ document.getElementById('platinumDate').value ||= today();
+ document.getElementById('baselineYear').value ||= String(new Date().getFullYear());
+ renderBaselineRows();
+}
+function renderBaselineRows(){
+ const y=String(document.getElementById('baselineYear')?.value||new Date().getFullYear());
+ const eligible=baselineEligibleMembers(y);
+ const rows=eligible.map(m=>{
+  const b=getBaseline(m,y);
+  return`<tr><td><div class="player-line"><img class="avatar" src="${m.avatar||defaultAvatar(m.psn)}"><div><strong>${m.psn}</strong><div class="small">${m.country} · Joined ${formatDateEU(m.joinDate)}</div></div></div></td><td><input type="number" data-baseline-member="${m.id}" data-field="bronze" value="${b.bronze||0}"></td><td><input type="number" data-baseline-member="${m.id}" data-field="silver" value="${b.silver||0}"></td><td><input type="number" data-baseline-member="${m.id}" data-field="gold" value="${b.gold||0}"></td><td><input type="number" data-baseline-member="${m.id}" data-field="platinum" value="${b.platinum||0}"></td></tr>`
+ }).join('')||'<tr><td colspan="5" class="note">No active members had joined by this year.</td></tr>';
+ const body=document.getElementById('baselineRows');
+ if(body)body.innerHTML=rows;
+}
+function fillBaselineForm(){renderBaselineRows()}
+function saveYearBaselines(){
+ const y=String(document.getElementById('baselineYear')?.value||new Date().getFullYear());
+ const eligible=baselineEligibleMembers(y);
+ eligible.forEach(m=>{
+  m.baselines||={};
+  const b={bronze:0,silver:0,gold:0,platinum:0};
+  document.querySelectorAll(`[data-baseline-member="${m.id}"]`).forEach(i=>b[i.dataset.field]=Number(i.value||0));
+  m.baselines[y]=b;
+ });
+ saveState();
+ const skipped=activeMembers().length-eligible.length;
+ document.getElementById('baselineMessage').textContent=`Saved ${y} baselines for ${eligible.length} member${eligible.length===1?'':'s'}${skipped>0?`, skipped ${skipped} member${skipped===1?'':'s'} who had not joined yet.`:'.'}`;
+ renderAll();
+}
+function saveYearBaseline(){saveYearBaselines()}
+function addPlatinum(){const memberId=document.getElementById('platinumMember').value,game=document.getElementById('platinumGame').value.trim(),rarity=Number(document.getElementById('platinumRarity').value||0),penaltyType=document.getElementById('platinumPenaltyType').value,penaltyPoints=Number(document.getElementById('platinumPenaltyPoints').value||0);if(!memberId||!game||!rarity){document.getElementById('platinumMessage').textContent='Member, game, and rarity are required.';return}state.platinums.push({id:uid('plat'),memberId,date:document.getElementById('platinumDate').value||today(),game,rarity,penaltyType,penaltyPoints,addedOrder:Date.now()});selectedMemberId=memberId;profileScope='overall';saveState();document.getElementById('platinumGame').value='';document.getElementById('platinumRarity').value='';document.getElementById('platinumPenaltyType').value='None';document.getElementById('platinumPenaltyPoints').value='0';document.getElementById('platinumMessage').textContent='Platinum added.';renderAll()}
+function addPenalty(){const memberId=document.getElementById('penaltyMember').value,points=Number(document.getElementById('penaltyPoints').value||0);if(!memberId||!points){document.getElementById('penaltyMessage').textContent='Member and penalty points are required.';return}state.penalties.push({id:uid('penalty'),memberId,date:document.getElementById('penaltyDate').value||today(),points,type:document.getElementById('penaltyType').value,reason:document.getElementById('penaltyReason').value.trim()});saveState();document.getElementById('penaltyPoints').value='';document.getElementById('penaltyReason').value='';document.getElementById('penaltyMessage').textContent='Penalty added.';renderAll()}
+
+
+
+function toggleHallDetails(id){
+ const row=document.getElementById(id);
+ if(!row)return;
+ row.style.display=row.style.display==='none'?'table-row':'none';
+}
+
+function hallPenaltyDetailsRow(id,list,colspan=5){
+ const sorted=[...list].sort((a,b)=>
+  String(b.date||'').localeCompare(String(a.date||'')) ||
+  Number(b.addedAt||b.addedOrder||0)-Number(a.addedAt||a.addedOrder||0)
+ );
+ return `<tr id="${id}" style="display:none"><td colspan="${colspan}">
+  <div class="mini-card" style="margin:6px 0">
+    <div class="label">Hall of Shame Entries</div>
+    <div style="overflow-x:auto;margin-top:10px">
+      <table>
+        <thead><tr><th>Date</th><th>Game</th><th>Rarity</th><th>Penalty</th><th>Points</th></tr></thead>
+        <tbody>
+          ${sorted.map(p=>`<tr>
+            <td>${formatDateEU(p.date)}</td>
+            <td>${gameWithPenaltyIcon(p)}</td>
+            <td>${Number(p.rarity)>0?rarityBadge(Number(p.rarity)):'-'}</td>
+            <td>${penaltyIconSpan(p.penaltyType)} ${p.penaltyType||'Other'}</td>
+            <td class="red">-${format(p.penaltyPoints)}</td>
+          </tr>`).join('')||'<tr><td colspan="5" class="note">No entries found.</td></tr>'}
+        </tbody>
+      </table>
+    </div>
+  </div>
+ </td></tr>`;
+}
+
+function openHallBoard(type){
+ showView('hallStatsView');
+ renderHallStats(type);
+}
+
+function renderHallStats(type){
+ const title=document.getElementById('hallStatsTitle');
+ const note=document.getElementById('hallStatsNote');
+ const head=document.getElementById('hallStatsHead');
+ const rows=document.getElementById('hallStatsRows');
+ if(!title||!note||!head||!rows)return;
+
+ const penalties=state.platinums.filter(p=>Number(p.penaltyPoints||0)>0 && (p.penaltyType||'').toLowerCase()!=='other');
+ const memberById=id=>state.members.find(m=>m.id===id)||null;
+ const memberCell=m=>m?`<div class="player-line"><img class="avatar" src="${m.avatar||defaultAvatar(m.psn)}"><img class="flag" src="${getFlagUrl(m.country)}"><div><button class="link-button" onclick="goToMember('${m.id}')">${m.psn}</button></div></div>`:'Unknown';
+
+ const last90=Date.now()-(90*24*60*60*1000);
+ const penalties90=penalties.filter(p=>new Date(p.date).getTime()>=last90);
+
+ function entryBoard(list,mode='count'){
+  const map={};
+  list.forEach(p=>{
+   map[p.memberId] ||= {member:memberById(p.memberId),count:0,points:0,entries:[]};
+   map[p.memberId].count++;
+   map[p.memberId].points+=Number(p.penaltyPoints||0);
+   map[p.memberId].entries.push(p);
+  });
+  return Object.values(map).sort((a,b)=>mode==='points'
+   ? b.points-a.points||b.count-a.count
+   : b.count-a.count||b.points-a.points
+  );
+ }
+
+ if(type==='newest'){
+  title.textContent='Newest Hall of Shame Entry';
+  note.textContent='Newest penalty entries first.';
+  head.innerHTML='<tr><th>Rank</th><th>Member</th><th>Date</th><th>Game</th><th>Rarity</th><th>Penalty</th><th>Points</th></tr>';
+  const data=[...penalties].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||Number(b.addedAt||b.addedOrder||0)-Number(a.addedAt||a.addedOrder||0));
+  rows.innerHTML=data.map((p,i)=>{
+   const m=memberById(p.memberId);
+   return `<tr><td><div class="rank">${i+1}</div></td><td>${memberCell(m)}</td><td>${formatDateEU(p.date)}</td><td>${gameWithPenaltyIcon(p)}</td><td>${Number(p.rarity)>0?rarityBadge(Number(p.rarity)):'-'}</td><td>${penaltyIconSpan(p.penaltyType)} ${p.penaltyType||'Other'}</td><td class="red">-${format(p.penaltyPoints)}</td></tr>`;
+  }).join('')||'<tr><td colspan="7" class="note">No Hall of Shame entries yet.</td></tr>';
+  return;
+ }
+
+ if(type==='entries90'||type==='entriesOverall'||type==='pointsOverall'){
+  const is90=type==='entries90';
+  const isPoints=type==='pointsOverall';
+  const data=entryBoard(is90?penalties90:penalties,isPoints?'points':'count');
+
+  title.textContent=isPoints?'Most Penalty Points':is90?'Most Entries - Last 90 Days':'Most Entries (Overall)';
+  note.textContent=isPoints?'Players ranked by total penalty points.':'Players ranked by number of Hall of Shame entries.';
+  head.innerHTML='<tr><th>Rank</th><th>Member</th><th>Entries</th><th>Penalty Points</th><th>Details</th></tr>';
+  rows.innerHTML=data.map((r,i)=>{
+   const detailId=`hallDetails_${type}_${r.member?.id||i}`;
+   return `<tr><td><div class="rank">${i+1}</div></td><td>${memberCell(r.member)}</td><td class="center"><strong>${format(r.count)}</strong></td><td class="red center"><strong>-${format(r.points)}</strong></td><td><button onclick="toggleHallDetails('${detailId}')">View Entries</button></td></tr>${hallPenaltyDetailsRow(detailId,r.entries,5)}`;
+  }).join('')||'<tr><td colspan="5" class="note">No entries found.</td></tr>';
+ }
+}
+
+function renderHallTiles(){
+ try{
+  const newestTile=document.getElementById('shameNewestEntry');
+  const most90Tile=document.getElementById('shameMost90');
+  const overallTile=document.getElementById('shameMostOverall');
+  const pointsTile=document.getElementById('shameMostPoints');
+
+  if(!newestTile||!most90Tile||!overallTile||!pointsTile)return;
+
+  const penalties=state.platinums.filter(p=>Number(p.penaltyPoints||0)>0 && (p.penaltyType||'').toLowerCase()!=='other');
+
+  const last90=Date.now()-(90*24*60*60*1000);
+  const penalties90=penalties.filter(p=>new Date(p.date).getTime()>=last90);
+
+  const memberById=id=>state.members.find(m=>m.id===id)||null;
+
+  function card(member,stat=''){
+   if(!member)return '<div class="small">No data</div>';
+   return `
+    <div class="player-line">
+      <img class="avatar" src="${member.avatar||defaultAvatar(member.psn)}">
+      <img class="flag" src="${getFlagUrl(member.country)}">
+      <div><strong>${member.psn}</strong></div>
+    </div>
+    <div class="vault-tile-stat">${stat}</div>
+   `;
+  }
+
+  function topEntries(list){
+   const map={};
+   list.forEach(p=>map[p.memberId]=(map[p.memberId]||0)+1);
+   const top=Object.entries(map).sort((a,b)=>b[1]-a[1])[0];
+   if(!top)return {member:null,count:0};
+   return {member:memberById(top[0]),count:top[1]};
+  }
+
+  function topPoints(list){
+   const map={};
+   list.forEach(p=>map[p.memberId]=(map[p.memberId]||0)+Number(p.penaltyPoints||0));
+   const top=Object.entries(map).sort((a,b)=>b[1]-a[1])[0];
+   if(!top)return {member:null,points:0};
+   return {member:memberById(top[0]),points:top[1]};
+  }
+
+  const newest=[...penalties]
+   .sort((a,b)=>
+      String(b.date||'').localeCompare(String(a.date||'')) ||
+      Number(b.addedAt||b.addedOrder||0)-Number(a.addedAt||a.addedOrder||0)
+   )[0];
+
+  if(newest){
+   const m=memberById(newest.memberId);
+   newestTile.innerHTML=`
+    <div class="player-line">
+      <img class="avatar" src="${m?.avatar||defaultAvatar(m?.psn||'Unknown')}">
+      <img class="flag" src="${getFlagUrl(m?.country||'NO')}">
+      <div><strong>${m?.psn||'Unknown'}</strong></div>
+    </div>
+    <div class="vault-tile-stat">${newest.game||'Unknown Game'}</div>
+   `;
+  }
+
+  const most90=topEntries(penalties90);
+  most90Tile.innerHTML=card(most90.member,`${most90.count} Entries`);
+
+  const mostOverall=topEntries(penalties);
+  overallTile.innerHTML=card(mostOverall.member,`${mostOverall.count} Entries`);
+
+  const mostPoints=topPoints(penalties);
+  pointsTile.innerHTML=card(mostPoints.member,`${format(mostPoints.points)} Points`);
+
+ }catch(err){
+  console.warn('Hall tile render failed',err);
+ }
+}
+
+function renderVaultTiles(){
+ try{
+  const tileMost=document.getElementById('vaultMostPlats90');
+  const tileRare90=document.getElementById('vaultRare90');
+  const tileRareOverall=document.getElementById('vaultRareOverall');
+  const tileRarest=document.getElementById('vaultRarestPlat');
+
+  if(!tileMost||!tileRare90||!tileRareOverall||!tileRarest)return;
+
+  const now=Date.now();
+  const last90=now-(90*24*60*60*1000);
+
+  const validPlats=state.platinums.filter(p=>p&&p.memberId&&p.date);
+  const plats90=validPlats.filter(p=>new Date(p.date).getTime()>=last90);
+  const rare90=plats90.filter(p=>Number(p.rarity||100)<=1);
+  const rareAll=validPlats.filter(p=>Number(p.rarity||100)<=1);
+
+  const memberById=id=>state.members.find(m=>m.id===id)||null;
+
+  function memberCard(member,stat=''){
+   if(!member)return '<div class="small">No data</div>';
+   return `
+    <div class="player-line">
+     <img class="avatar" src="${member.avatar||defaultAvatar(member.psn)}">
+     <img class="flag" src="${getFlagUrl(member.country)}">
+     <div>
+       <div><strong>${member.psn}</strong></div>
+     </div>
+    </div>
+    ${stat?`<div class="vault-tile-stat">${stat}</div>`:''}
+   `;
+  }
+
+  function topCount(list){
+   const counts={};
+   list.forEach(p=>counts[p.memberId]=(counts[p.memberId]||0)+1);
+   const top=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];
+   if(!top)return {member:null,count:0};
+   return {member:memberById(top[0]),count:top[1]};
+  }
+
+  const topPlat=topCount(plats90);
+  tileMost.innerHTML=memberCard(topPlat.member,`${topPlat.count} Platinums`);
+
+  const topRareAll=topCount(rareAll);
+  tileRareOverall.innerHTML=memberCard(topRareAll.member,`${topRareAll.count} Ultra Rare Platinums`);
+
+  const topRare90=topCount(rare90);
+  tileRare90.innerHTML=memberCard(topRare90.member,`${topRare90.count} Ultra Rare Platinums`);
+
+  const zeroOnePlats=validPlats
+   .filter(p=>Number(p.rarity)>0&&Number(p.rarity)<=0.1)
+   .sort((a,b)=>
+     String(b.date||'').localeCompare(String(a.date||'')) ||
+     Number(b.addedAt||b.addedOrder||0)-Number(a.addedAt||a.addedOrder||0)
+   );
+
+  const newestZeroOne=zeroOnePlats[0];
+
+  if(!newestZeroOne){
+   tileRarest.innerHTML='<div class="small">No 0.1% platinums yet</div>';
+   return;
+  }
+
+  const rarestMember=memberById(newestZeroOne.memberId);
+  tileRarest.innerHTML=`
+   <div class="player-line">
+    <img class="avatar" src="${rarestMember?.avatar||defaultAvatar(rarestMember?.psn||'Unknown')}">
+    <img class="flag" src="${getFlagUrl(rarestMember?.country||'NO')}">
+    <div>
+      <div><strong>${rarestMember?.psn||'Unknown'}</strong></div>
+    </div>
+   </div>
+   <div class="vault-tile-stat">${newestZeroOne.game||'Unknown Game'}</div>`;
+ }catch(err){
+  console.warn('Vault tile render failed',err);
+ }
+}
+
+function openRareBoard(type){
+ showView('vaultStatsView');
+ renderVaultStats(type);
+}
+
+
+function toggleVaultDetails(id){
+ const row=document.getElementById(id);
+ if(!row)return;
+ row.style.display=row.style.display==='none'?'table-row':'none';
+}
+
+function vaultPlatDetailsRow(id,list,colspan=5){
+ const sorted=sortPlatinumsByDateAndOrder([...list],true);
+ return `<tr id="${id}" style="display:none"><td colspan="${colspan}">
+  <div class="mini-card" style="margin:6px 0">
+    <div class="label">Platinums</div>
+    <div style="overflow-x:auto;margin-top:10px">
+      <table>
+        <thead><tr><th>Date</th><th>Game</th><th>Rarity</th><th>Penalty</th></tr></thead>
+        <tbody>
+          ${sorted.map(p=>`<tr>
+            <td>${formatDateEU(p.date)}</td>
+            <td>${gameWithPenaltyIcon(p)}</td>
+            <td>${Number(p.rarity)>0?rarityBadge(Number(p.rarity)):'-'}</td>
+            <td>${Number(p.penaltyPoints||0)>0?`${p.penaltyType||'Other'} (-${format(p.penaltyPoints)})`:'-'}</td>
+          </tr>`).join('')||'<tr><td colspan="4" class="note">No platinums found.</td></tr>'}
+        </tbody>
+      </table>
+    </div>
+  </div>
+ </td></tr>`;
+}
+
+function renderVaultStats(type){
+ const title=document.getElementById('vaultStatsTitle');
+ const note=document.getElementById('vaultStatsNote');
+ const head=document.getElementById('vaultStatsHead');
+ const rows=document.getElementById('vaultStatsRows');
+ if(!title||!note||!head||!rows)return;
+
+ const memberById=id=>state.members.find(m=>m.id===id)||null;
+ const memberCell=m=>m?`<div class="player-line"><img class="avatar" src="${m.avatar||defaultAvatar(m.psn)}"><img class="flag" src="${getFlagUrl(m.country)}"><div><button class="link-button" onclick="goToMember('${m.id}')">${m.psn}</button></div></div>`:'Unknown';
+
+ const last90=Date.now()-(90*24*60*60*1000);
+ const validPlats=state.platinums.filter(p=>p&&p.memberId&&p.date);
+ const plats90=validPlats.filter(p=>new Date(p.date).getTime()>=last90);
+ const rare90=plats90.filter(p=>Number(p.rarity||100)<=1);
+ const rareAll=validPlats.filter(p=>Number(p.rarity||100)<=1);
+
+ function countBoard(list){
+  const map={};
+  list.forEach(p=>{
+   map[p.memberId] ||= {member:memberById(p.memberId),count:0,rarities:[],plats:[]};
+   map[p.memberId].count++;
+   map[p.memberId].plats.push(p);
+   if(Number(p.rarity)>0)map[p.memberId].rarities.push(Number(p.rarity));
+  });
+  return Object.values(map).map(r=>({
+   ...r,
+   avg:r.rarities.length?r.rarities.reduce((a,b)=>a+b,0)/r.rarities.length:0
+  })).sort((a,b)=>b.count-a.count||a.avg-b.avg);
+ }
+
+ if(type==='90days'){
+  title.textContent='Most Platinums - Last 90 Days';
+  note.textContent='Players ranked by number of platinums earned in the last 90 days.';
+  head.innerHTML='<tr><th>Rank</th><th>Member</th><th>Platinums</th><th>Avg Rarity</th><th>Details</th></tr>';
+  const data=countBoard(plats90);
+  rows.innerHTML=data.map((r,i)=>{
+   const detailId=`vaultDetails_${type}_${r.member?.id||i}`;
+   return `<tr><td><div class="rank">${i+1}</div></td><td>${memberCell(r.member)}</td><td class="platinum center"><strong>${format(r.count)}</strong></td><td class="center">${r.avg?rarityBadge(r.avg):'-'}</td><td><button onclick="toggleVaultDetails('${detailId}')">View Platinums</button></td></tr>${vaultPlatDetailsRow(detailId,r.plats,5)}`;
+  }).join('')||'<tr><td colspan="5" class="note">No platinums in the last 90 days.</td></tr>';
+  return;
+ }
+
+ if(type==='rare90'||type==='rareOverall'){
+  const is90=type==='rare90';
+  const data=countBoard(is90?rare90:rareAll);
+  title.textContent=is90?'Most Rare Platinums <1% (Last 90 Days)':'Most Rare Platinums <1% (Overall)';
+  note.textContent='Only platinums with rarity of 1.0% or lower count. Ties sort by lower average rarity.';
+  head.innerHTML='<tr><th>Rank</th><th>Member</th><th>Ultra Rare Plats</th><th>Avg Rarity</th><th>Details</th></tr>';
+  rows.innerHTML=data.map((r,i)=>{
+   const detailId=`vaultDetails_${type}_${r.member?.id||i}`;
+   return `<tr><td><div class="rank">${i+1}</div></td><td>${memberCell(r.member)}</td><td class="platinum center"><strong>${format(r.count)}</strong></td><td class="center">${r.avg?rarityBadge(r.avg):'-'}</td><td><button onclick="toggleVaultDetails('${detailId}')">View Platinums</button></td></tr>${vaultPlatDetailsRow(detailId,r.plats,5)}`;
+  }).join('')||'<tr><td colspan="5" class="note">No ultra rare platinums found.</td></tr>';
+  return;
+ }
+
+ if(type==='rarestPlat'){
+  const rarityValues=validPlats.filter(p=>Number(p.rarity)>0).map(p=>Number(p.rarity));
+  if(!rarityValues.length){
+   title.textContent='Newest 0.1% Platinum';
+   note.textContent='No rarity data found.';
+   head.innerHTML='<tr><th>Member</th><th>Date</th><th>Game</th><th>Rarity</th></tr>';
+   rows.innerHTML='<tr><td colspan="4" class="note">No rarity data found.</td></tr>';
+   return;
+  }
+
+  const data=validPlats
+   .filter(p=>Number(p.rarity)>0&&Number(p.rarity)<=0.1)
+   .sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||Number(b.addedAt||b.addedOrder||0)-Number(a.addedAt||a.addedOrder||0));
+
+  title.textContent='Rarest Platinum';
+  note.textContent='All 0.1% platinums, newest achieved first.';
+  head.innerHTML='<tr><th>Rank</th><th>Member</th><th>Date</th><th>Game</th><th>Rarity</th></tr>';
+  rows.innerHTML=data.map((p,i)=>{
+   const m=memberById(p.memberId);
+   return `<tr><td><div class="rank">${i+1}</div></td><td>${memberCell(m)}</td><td>${formatDateEU(p.date)}</td><td>${gameWithPenaltyIcon(p)}</td><td>${rarityBadge(Number(p.rarity))}</td></tr>`;
+  }).join('')||'<tr><td colspan="5" class="note">No rarity data found.</td></tr>';
+ }
+}
+
+
+
+function getLatestPlatinum(){
+ return [...state.platinums]
+  .filter(p=>p&&p.memberId)
+  .sort((a,b)=>
+    String(b.date||'').localeCompare(String(a.date||'')) ||
+    Number(b.addedAt||b.addedOrder||0)-Number(a.addedAt||a.addedOrder||0)
+  )[0]||null;
+}
+
+function getLatestHallEntry(){
+ return [...state.platinums]
+  .filter(p=>Number(p.penaltyPoints||0)>0 && (p.penaltyType||'').toLowerCase()!=='other')
+  .sort((a,b)=>
+    String(b.date||'').localeCompare(String(a.date||'')) ||
+    Number(b.addedAt||b.addedOrder||0)-Number(a.addedAt||a.addedOrder||0)
+  )[0]||null;
+}
+
+function setLatestRecordSearch(type){
+ if(type==='platinum'){
+  const search=document.getElementById('platinumSearch');
+  const latest=getLatestPlatinum();
+  const member=state.members.find(m=>m.id===latest?.memberId);
+  if(search&&member)search.value=member.psn;
+ }
+ if(type==='shame'){
+  const search=document.getElementById('shameSearch');
+  const latest=getLatestHallEntry();
+  const member=state.members.find(m=>m.id===latest?.memberId);
+  if(search&&member)search.value=member.psn;
+ }
+}
+
+function openRecordsPlatinumVault(){
+ showView('listsView',[...document.querySelectorAll('.tab')].find(t=>t.textContent.trim()==='Records'));
+ showSubView('platinumListView',[...document.querySelectorAll('#listsView .subtab')].find(t=>t.textContent.trim()==='Platinum Vault'));
+ setLatestRecordSearch('platinum');
+ renderLists();
+}
+
+function openRecordsHallOfShame(){
+ showView('listsView',[...document.querySelectorAll('.tab')].find(t=>t.textContent.trim()==='Records'));
+ showSubView('penaltyListView',[...document.querySelectorAll('#listsView .subtab')].find(t=>t.textContent.trim()==='Hall of Shame'));
+ setLatestRecordSearch('shame');
+ renderLists();
+}
+
+
+function renderLists(){
+ const name=id=>state.members.find(m=>m.id===id)?.psn||'Unknown';
+
+ const memberFilter=document.getElementById('platinumFilterMember')?.value||'all';
+ const yearFilter=document.getElementById('platinumFilterYear')?.value||'all';
+ const sortBy=document.getElementById('platinumFilterSort')?.value||'newest';
+ const q=(document.getElementById('platinumSearch')?.value||'').toLowerCase().trim();
+
+ let plats=[...state.platinums];
+
+ if(memberFilter!=='all')plats=plats.filter(p=>p.memberId===memberFilter);
+ if(yearFilter!=='all')plats=plats.filter(p=>p.date?.startsWith(yearFilter));
+ if(q)plats=plats.filter(p=>`${p.game} ${name(p.memberId)}`.toLowerCase().includes(q));
+
+ if(sortBy==='oldest')plats=sortPlatinumsByDateAndOrder(plats,false);
+ else if(sortBy==='rarityLow')plats.sort((a,b)=>Number(a.rarity||0)-Number(b.rarity||0)||Number(a.addedOrder||0)-Number(b.addedOrder||0));
+ else if(sortBy==='rarityHigh')plats.sort((a,b)=>Number(b.rarity||0)-Number(a.rarity||0)||Number(a.addedOrder||0)-Number(b.addedOrder||0));
+ else plats=sortPlatinumsByDateAndOrder(plats,true);
+
+ document.getElementById('platinumListRows').innerHTML=plats.map(p=>{
+  const pen=Number(p.penaltyPoints||0)>0?`${p.penaltyType||'Other'} (-${p.penaltyPoints})`:'-';
+  return `<tr>
+   <td><button class="link-button" onclick="goToMember('${p.memberId}')">${name(p.memberId)}</button></td>
+   <td>${formatDateEU(p.date)}</td>
+   <td>${gameWithPenaltyIcon(p)}</td>
+   <td>${rarityBadge(Number(p.rarity))}</td>
+   <td class="${Number(p.penaltyPoints||0)>0?'red':'small'}">${pen}</td>
+  </tr>`;
+ }).join('')||'<tr><td colspan="5" class="note">No platinums match these filters.</td></tr>';
+
+ let shame=penalizedPlatinums();
+
+ const shameMember=document.getElementById('shameFilterMember')?.value||'all';
+ const shameYear=document.getElementById('shameFilterYear')?.value||'all';
+ const shameType=document.getElementById('shameFilterType')?.value||'all';
+ const shameSort=document.getElementById('shameFilterSort')?.value||'newest';
+ const shameQ=(document.getElementById('shameSearch')?.value||'').toLowerCase().trim();
+
+ if(shameMember!=='all')shame=shame.filter(p=>p.memberId===shameMember);
+ if(shameYear!=='all')shame=shame.filter(p=>p.date?.startsWith(shameYear));
+ if(shameType!=='all')shame=shame.filter(p=>p.penaltyType===shameType);
+ if(shameQ)shame=shame.filter(p=>`${p.game||''} ${name(p.memberId)}`.toLowerCase().includes(shameQ));
+
+ if(shameSort==='oldest')shame=sortPlatinumsByDateAndOrder(shame,false);
+ else if(shameSort==='pointsHigh')shame.sort((a,b)=>Number(b.penaltyPoints||0)-Number(a.penaltyPoints||0));
+ else if(shameSort==='pointsLow')shame.sort((a,b)=>Number(a.penaltyPoints||0)-Number(b.penaltyPoints||0));
+ else shame=sortPlatinumsByDateAndOrder(shame,true);
+
+ document.getElementById('penaltyListRows').innerHTML=shame.map(p=>{
+  return `<tr>
+   <td>${name(p.memberId)}</td>
+   <td>${formatDateEU(p.date)}</td>
+   <td>${Number(p.rarity)>0?rarityBadge(Number(p.rarity)):'-'}</td>
+   <td class="red">-${format(p.penaltyPoints)}</td>
+   <td>${penaltyIconSpan(p.penaltyType)} ${p.penaltyType}</td>
+   <td>${gameWithPenaltyIcon(p)}</td>
+  </tr>`;
+ }).join('')||'<tr><td colspan="6" class="note">No Hall of Shame entries match these filters.</td></tr>';
+}
+
+function editPlatinum(id){const p=state.platinums.find(x=>x.id===id);if(!p)return;const game=prompt('Game name',p.game);if(game===null)return;const rarity=prompt('Rarity %',p.rarity);if(rarity===null)return;const penaltyType=prompt('Penalty type: None, Shovelware, Autopop, Semi-Autopop, Stack/Duplicate, Other',p.penaltyType||'None');if(penaltyType===null)return;const penaltyPoints=prompt('Penalty points',p.penaltyPoints||0);if(penaltyPoints===null)return;p.game=game.trim()||p.game;p.rarity=Number(rarity||0);p.penaltyType=penaltyType.trim()||'None';p.penaltyPoints=Number(penaltyPoints||0);saveState();renderAll()}
+function deletePlatinum(id){state.platinums=state.platinums.filter(p=>p.id!==id);saveState();renderAll()}
+function editPenalty(id){const p=state.penalties.find(x=>x.id===id);if(!p)return;const points=prompt('Penalty points',p.points);if(points===null)return;const reason=prompt('Game',p.reason||'');p.points=Number(points||0);p.reason=reason||'';saveState();renderAll()}
+function deletePenalty(id){state.penalties=state.penalties.filter(p=>p.id!==id);saveState();renderAll()}
+function applyLogo(){
+ normalizeState();
+ const logo=document.getElementById('appLogo');
+ if(!logo)return;
+ if(state.settings.logoImage){
+  logo.src=state.settings.logoImage;
+  logo.classList.remove('hidden');
+ }else{
+  logo.removeAttribute('src');
+  logo.classList.add('hidden');
+ }
+}
+function uploadLogo(event){
+ const file=event.target.files[0];
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  state.settings.logoImage=reader.result;
+  saveState();
+  applyLogo();
+  const msg=document.getElementById('logoMessage');
+  if(msg)msg.textContent='Logo saved.';
+ };
+ reader.readAsDataURL(file);
+}
+function clearLogo(){
+ normalizeState();
+ state.settings.logoImage='';
+ saveState();
+ applyLogo();
+ const msg=document.getElementById('logoMessage');
+ if(msg)msg.textContent='Logo removed.';
+}
+function applyBackgroundUrl(){
+  normalizeState();
+  const url=(state.settings.backgroundUrl||'').trim();
+  const input=document.getElementById('backgroundUrl');
+  const preview=document.getElementById('backgroundPreview');
+  if(input)input.value=url;
+  if(preview)preview.style.backgroundImage=url?`url("${url}")`:'none';
+  if(url){
+    document.body.style.background=`linear-gradient(rgba(7,17,31,.78),rgba(7,17,31,.9)), url("${url}"), radial-gradient(circle at top left,rgba(124,216,255,.16),transparent 32%), radial-gradient(circle at bottom right,rgba(255,207,87,.11),transparent 30%), linear-gradient(135deg,#07111f,#0b2447)`;
+    document.body.style.backgroundSize='cover,cover,auto,auto,auto';
+    document.body.style.backgroundPosition='center,center,center,center,center';
+    document.body.style.backgroundAttachment='fixed';
+  }else{
+    document.body.style.background='radial-gradient(circle at top left,rgba(124,216,255,.16),transparent 32%), radial-gradient(circle at bottom right,rgba(255,207,87,.11),transparent 30%), linear-gradient(135deg,#07111f,#0b2447)';
+    document.body.style.backgroundSize='cover';
+    document.body.style.backgroundPosition='center';
+    document.body.style.backgroundAttachment='fixed';
+  }
+}
+function saveBackgroundUrl(){
+  normalizeState();
+  const input=document.getElementById('backgroundUrl');
+  state.settings.backgroundUrl=(input?.value||'').trim();
+  saveState();
+  applyBackgroundUrl();
+  const msg=document.getElementById('backgroundMessage');
+  if(msg)msg.textContent=state.settings.backgroundUrl?'Background saved. If preview is empty, the image host is blocking the link.':'Background removed.';
+}
+function clearBackgroundUrl(){
+  normalizeState();
+  state.settings.backgroundUrl='';
+  saveState();
+  applyBackgroundUrl();
+  const msg=document.getElementById('backgroundMessage');
+  if(msg)msg.textContent='Background removed.';
+}
+function exportBackup(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`respawn-leaderboard-backup-${today()}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{document.body.removeChild(a);URL.revokeObjectURL(url)},100)}
+function importBackup(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{state=JSON.parse(r.result);saveState();selectedMemberId=state.members[0]?.id||null;profileScope='overall';renderAll()}catch(err){alert('Could not import backup file.')}};r.readAsText(f)}
+function resetAllData(){if(!confirm('Reset the app to empty?'))return;state=structuredClone(emptyState);selectedMemberId=null;profileScope='overall';saveState();renderAll()}
+
+function mountAdminPanel(){
+ const weeklyMount=document.getElementById('adminWeeklyMount');
+ if(weeklyMount&&!weeklyMount.dataset.mounted){
+  const weeklyCard=document.querySelector('#weeklyUpdateSubView .card.span-12');
+  if(weeklyCard){
+   Array.from(weeklyCard.children).forEach(child=>{
+    if(child.tagName==='H2')return;
+    if(child.classList&&child.classList.contains('note'))return;
+    weeklyMount.appendChild(child);
+   });
+   weeklyMount.dataset.mounted='1';
+  }
+ }
+
+ const baselineMount=document.getElementById('adminBaselinesMount');
+ if(baselineMount&&!baselineMount.dataset.mounted){
+  const baselineCard=document.querySelector('#yearBaselinesSubView .card.span-12');
+  if(baselineCard){
+   Array.from(baselineCard.children).forEach(child=>{
+    if(child.tagName==='H2')return;
+    if(child.classList&&child.classList.contains('note'))return;
+    baselineMount.appendChild(child);
+   });
+   baselineMount.dataset.mounted='1';
+  }
+ }
+
+}
+
+
+function memberStatusLabel(status){
+ if(status==='inactive')return 'Inactive';
+ if(status==='left')return 'Left';
+ return 'Active';
+}
+
+function setMemberStatus(id,status){
+ const member=state.members.find(m=>m.id===id);
+ if(!member)return;
+ member.status=status;
+
+ // Inactive and Left both need an end date so trophies/day stops counting after activity ended.
+ if(status==='left'||status==='inactive'){
+  member.leftDate=member.leftDate||today();
+ }else{
+  member.leftDate='';
+ }
+
+ saveState();
+ renderAll();
+}
+
+function goToMemberFromAdmin(id){
+ goToMember(id);
+}
+
+function renderAdminPlatinums(){
+ const rows=document.getElementById('adminPlatinumRows');
+ if(!rows)return;
+
+ const search=(document.getElementById('adminPlatSearch')?.value||'').trim().toLowerCase();
+ const name=id=>state.members.find(m=>m.id===id)?.psn||'Unknown';
+
+ const list=[...state.platinums]
+  .sort((a,b)=>
+   String(b.date||'').localeCompare(String(a.date||'')) ||
+   Number(b.addedAt||b.addedOrder||0)-Number(a.addedAt||a.addedOrder||0)
+  )
+  .filter(p=>{
+   if(!search)return true;
+   return (p.game||'').toLowerCase().includes(search) ||
+          name(p.memberId).toLowerCase().includes(search);
+  });
+
+ rows.innerHTML=list.map(p=>{
+  const pen=Number(p.penaltyPoints||0)>0?`${p.penaltyType||'Other'} (-${p.penaltyPoints})`:'-';
+  return `<tr>
+   <td><button class="link-button" onclick="goToMember('${p.memberId}')">${name(p.memberId)}</button></td>
+   <td>${formatDateEU(p.date)}</td>
+   <td>${gameWithPenaltyIcon(p)}</td>
+   <td>${rarityBadge(Number(p.rarity))}</td>
+   <td class="${Number(p.penaltyPoints||0)>0?'red':'small'}">${pen}</td>
+   <td>${platinumMoveButtons(p)}</td>
+   <td><button onclick="editPlatinum('${p.id}')">Edit</button> <button class="danger" onclick="deletePlatinum('${p.id}')">Delete</button></td>
+  </tr>`;
+ }).join('')||'<tr><td colspan="7" class="note">No platinums found.</td></tr>';
+}
+
+function renderAdminMembers(){
+ const box=document.getElementById('adminMembersList');
+ if(!box)return;
+
+ const search=(document.getElementById('adminMemberSearch')?.value||'').trim().toLowerCase();
+ const members=state.members.filter(m=>
+  !search ||
+  m.psn.toLowerCase().includes(search) ||
+  (m.country||'').toLowerCase().includes(search)
+ );
+
+ box.innerHTML=members.map(m=>`
+  <div class="member-card">
+    <div class="player-line" style="cursor:pointer" onclick="goToMemberFromAdmin('${m.id}')">
+      <img class="avatar" src="${m.avatar||defaultAvatar(m.psn)}">
+      <img class="flag" src="${getFlagUrl(m.country)}">
+      <div>
+        <strong>${m.psn}</strong>
+        <div class="small">${m.country} · ${memberStatusLabel(m.status)}</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button onclick="openMemberForm('${m.id}')">Edit</button>
+      <button onclick="setMemberStatus('${m.id}','active')">Active</button>
+      <button onclick="setMemberStatus('${m.id}','inactive')">Inactive</button>
+      <button class="danger" onclick="setMemberStatus('${m.id}','left')">Left</button>
+      <button class="danger" onclick="deleteMember('${m.id}')">Delete</button>
+    </div>
+  </div>
+ `).join('')||'<div class="note">No members found.</div>';
+}
+
+
+function applySubtitle(){
+ const subtitle=document.getElementById('appSubtitle');
+ const input=document.getElementById('subtitleText');
+ const text=state.settings?.subtitle||'For trophy hunters who can take a joke.';
+ if(subtitle)subtitle.textContent=text;
+ if(input)input.value=text;
+}
+
+function saveSubtitle(){
+ state.settings ||= {};
+ const input=document.getElementById('subtitleText');
+ state.settings.subtitle=(input?.value||'').trim()||'For trophy hunters who can take a joke.';
+ saveState();
+ applySubtitle();
+ const msg=document.getElementById('subtitleMessage');
+ if(msg)msg.textContent='Slogan saved.';
+}
+
+function renderAll(){normalizeState();document.getElementById('weeklyUpdateDate').value ||= today();applyLogo();applyBackgroundUrl();renderLeaderboard();renderWeeklyUpdateRows();renderRecentUpdates();renderMembers();renderSelects();mountAdminPanel();renderAdminMembers();renderAdminPlatinums();renderLists();renderVaultTiles();renderHallTiles();renderMemberProfile();renderLifetimeBoard();drawCommunityRarityChart();drawCompareRarityChart();renderRareHunterDetails();renderSinceLastUpdateRankings()}
+function runSelfTests(){console.assert(typeof showView==='function','showView should be defined');console.assert(typeof showSubView==='function','showSubView should be defined');console.assert(typeof drawTrophyProgressChart==='function','drawTrophyProgressChart should be defined');console.assert(typeof applyLogo==='function','applyLogo should be defined');console.assert(formatDateEU('2026-05-12')==='12-05-2026','EU date formatting should work');console.assert(typeof rankMovementFor==='function','rankMovementFor should be defined');console.assert(typeof lastFiveRarity==='function','lastFiveRarity should be defined');console.assert(typeof membersByStatus==='function','membersByStatus should be defined');console.assert(typeof drawCommunityRarityChart==='function','drawCommunityRarityChart should be defined');console.assert(typeof getRareHunterData==='function','getRareHunterData should be defined');console.assert(typeof getRareHunterRankings==='function','getRareHunterRankings should be defined');console.assert(typeof penalizedPlatinums==='function','penalizedPlatinums should be defined');console.assert(typeof sortPlatinumsByDateAndOrder==='function','sortPlatinumsByDateAndOrder should be defined');console.assert(typeof movePlatinum==='function','movePlatinum should be defined');console.assert(drawTrophyProgressChart.length>=1,'drawTrophyProgressChart should accept member id and optional scope');console.assert(trophyScore({bronze:1,silver:1,gold:1,platinum:1})===435,'trophyScore weights should be correct');console.assert(trophyTotal({bronze:1,silver:2,gold:3,platinum:4})===10,'trophyTotal should sum trophies');console.assert(rarityClass(4.9)==='good','rarity under 5 should be green');console.assert(rarityClass(7)==='mid','rarity 5.1-9.9 should be yellow');console.assert(rarityClass(10)==='bad','rarity 10+ should be red')}
+runSelfTests();renderAll();window.addEventListener('resize',()=>renderMemberProfile());
+</script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+  import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCwTNUED_FR254APIcjCNB1NpEcbtpLqBE",
+    authDomain: "respawn-zone-666.firebaseapp.com",
+    projectId: "respawn-zone-666",
+    storageBucket: "respawn-zone-666.firebasestorage.app",
+    messagingSenderId: "26939592734",
+    appId: "1:26939592734:web:ab293b6e35b9a4f7811e0f"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const stateRef = doc(db, "respawnZone", "state");
+
+  function setSyncMessage(text){
+    const el = document.getElementById("firebaseSyncMessage");
+    if(el) el.textContent = text;
+  }
+
+  window.saveDataToFirebase = async function(){
+    try{
+      setSyncMessage("Saving to Firebase...");
+      const data = window.getRespawnCloudState();
+      await setDoc(stateRef, {
+        data,
+        updatedAt: serverTimestamp()
+      });
+      setSyncMessage("Saved to Firebase.");
+    }catch(err){
+      console.error(err);
+      setSyncMessage("Firebase save failed: " + (err?.message || err));
+    }
+  };
+
+  async function loadFirebaseData(showAdminMessage=false){
+    try{
+      if(showAdminMessage) setSyncMessage("Loading from Firebase...");
+
+      const status = document.getElementById("publicFirebaseStatus");
+      if(status) status.textContent = "Loading live Respawn Zone data...";
+
+      const snap = await getDoc(stateRef);
+      if(!snap.exists()){
+        if(showAdminMessage) setSyncMessage("No Firebase data found yet.");
+        if(status) status.textContent = "No live data found yet.";
+        return;
+      }
+
+      const payload = snap.data();
+      if(!payload || !payload.data){
+        if(showAdminMessage) setSyncMessage("Firebase data is empty or invalid.");
+        if(status) status.textContent = "Live data is empty or invalid.";
+        return;
+      }
+
+      window.setRespawnCloudState(payload.data);
+
+      if(showAdminMessage) setSyncMessage("Loaded from Firebase.");
+      if(status) status.textContent = "";
+    }catch(err){
+      console.error(err);
+      if(showAdminMessage) setSyncMessage("Firebase load failed: " + (err?.message || err));
+      const status = document.getElementById("publicFirebaseStatus");
+      if(status) status.textContent = "Could not load live data.";
+    }
+  }
+
+  window.loadDataFromFirebase = function(){
+    return loadFirebaseData(true);
+  };
+
+  window.addEventListener("DOMContentLoaded", () => {
+    loadFirebaseData(false);
+  });
+</script>
+
+</body>
+</html>
