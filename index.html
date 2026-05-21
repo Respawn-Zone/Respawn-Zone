@@ -838,7 +838,14 @@ function setRespawnCloudState(data){
  normalizeState();
  saveState();
  renderAll();
- applySubtitle();
+ forceApplyFirebaseSubtitle();
+}
+
+
+function forceApplyFirebaseSubtitle(){
+ const subtitle=document.getElementById('appSubtitle');
+ const text=state?.settings?.subtitle;
+ if(subtitle && text) subtitle.textContent=text;
 }
 
 function saveState(){normalizeState();localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}
@@ -3095,7 +3102,7 @@ function saveSubtitle(){
  if(msg)msg.textContent='Slogan saved. Remember to click "Save Data to Firebase" if you want the public site updated.';
 }
 
-function renderAll(){applySubtitle();normalizeState();document.getElementById('weeklyUpdateDate').value ||= today();applyLogo();applyBackgroundUrl();renderLeaderboard();renderWeeklyUpdateRows();renderRecentUpdates();renderMembers();renderSelects();mountAdminPanel();renderAdminMembers();renderAdminPlatinums();renderLists();renderVaultTiles();renderHallTiles();renderMemberProfile();renderLifetimeBoard();drawCommunityRarityChart();drawCompareRarityChart();renderRareHunterDetails();renderSinceLastUpdateRankings()}
+function renderAll(){forceApplyFirebaseSubtitle();applySubtitle();normalizeState();document.getElementById('weeklyUpdateDate').value ||= today();applyLogo();applyBackgroundUrl();renderLeaderboard();renderWeeklyUpdateRows();renderRecentUpdates();renderMembers();renderSelects();mountAdminPanel();renderAdminMembers();renderAdminPlatinums();renderLists();renderVaultTiles();renderHallTiles();renderMemberProfile();renderLifetimeBoard();drawCommunityRarityChart();drawCompareRarityChart();renderRareHunterDetails();renderSinceLastUpdateRankings()}
 function runSelfTests(){console.assert(typeof showView==='function','showView should be defined');console.assert(typeof showSubView==='function','showSubView should be defined');console.assert(typeof drawTrophyProgressChart==='function','drawTrophyProgressChart should be defined');console.assert(typeof applyLogo==='function','applyLogo should be defined');console.assert(formatDateEU('2026-05-12')==='12-05-2026','EU date formatting should work');console.assert(typeof rankMovementFor==='function','rankMovementFor should be defined');console.assert(typeof lastFiveRarity==='function','lastFiveRarity should be defined');console.assert(typeof membersByStatus==='function','membersByStatus should be defined');console.assert(typeof drawCommunityRarityChart==='function','drawCommunityRarityChart should be defined');console.assert(typeof getRareHunterData==='function','getRareHunterData should be defined');console.assert(typeof getRareHunterRankings==='function','getRareHunterRankings should be defined');console.assert(typeof penalizedPlatinums==='function','penalizedPlatinums should be defined');console.assert(typeof sortPlatinumsByDateAndOrder==='function','sortPlatinumsByDateAndOrder should be defined');console.assert(typeof movePlatinum==='function','movePlatinum should be defined');console.assert(drawTrophyProgressChart.length>=1,'drawTrophyProgressChart should accept member id and optional scope');console.assert(trophyScore({bronze:1,silver:1,gold:1,platinum:1})===435,'trophyScore weights should be correct');console.assert(trophyTotal({bronze:1,silver:2,gold:3,platinum:4})===10,'trophyTotal should sum trophies');console.assert(rarityClass(4.9)==='good','rarity under 5 should be green');console.assert(rarityClass(7)==='mid','rarity 5.1-9.9 should be yellow');console.assert(rarityClass(10)==='bad','rarity 10+ should be red')}
 runSelfTests();renderAll();window.addEventListener('resize',()=>renderMemberProfile());
 </script>
@@ -3159,6 +3166,7 @@ runSelfTests();renderAll();window.addEventListener('resize',()=>renderMemberProf
       }
 
       window.setRespawnCloudState(payload.data);
+      forceApplyFirebaseSubtitle();
 
       if(showAdminMessage) setSyncMessage("Loaded from Firebase.");
       if(status) status.textContent = "";
