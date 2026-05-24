@@ -182,17 +182,17 @@
 
   #leaderboardView th:nth-child(8),
   #leaderboardView td:nth-child(8){
-    width:17%;
+    width:16%;
   }
 
   #leaderboardView th:nth-child(9),
   #leaderboardView td:nth-child(9){
-    width:8%;
+    width:10%;
   }
 
   #leaderboardView th:nth-child(10),
   #leaderboardView td:nth-child(10){
-    width:8%;
+    width:7%;
   }
 
   #leaderboardView .player-line,
@@ -284,14 +284,17 @@
 
   #sinceLastUpdateView th:nth-child(9),
   #sinceLastUpdateView td:nth-child(9){
-    width:10%;
+    width:9%;
   }
 
   #sinceLastUpdateView th:nth-child(10),
-  #sinceLastUpdateView td:nth-child(10),
+  #sinceLastUpdateView td:nth-child(10){
+    width:9%;
+  }
+
   #sinceLastUpdateView th:nth-child(11),
   #sinceLastUpdateView td:nth-child(11){
-    width:7%;
+    width:6%;
   }
 
   #sinceLastUpdateView th:nth-child(12),
@@ -465,11 +468,11 @@
 <h2 class="section-title">Compare Player Rarity</h2>
 <div class="note">Compare running average platinum rarity between selected players. Lower is better.</div>
 <div class="form-grid" style="grid-template-columns:220px repeat(4,220px);margin:14px 0">
-<div><div class="label">Scope</div><select id="compareRarityScope" onchange="drawCompareRarityChart()"><option value="overall">Overall</option></select></div>
-<div><div class="label">Player 1</div><select id="compareRarityMember1" onchange="drawCompareRarityChart()"><option value="">None</option></select></div>
-<div><div class="label">Player 2</div><select id="compareRarityMember2" onchange="drawCompareRarityChart()"><option value="">None</option></select></div>
-<div><div class="label">Player 3</div><select id="compareRarityMember3" onchange="drawCompareRarityChart()"><option value="">None</option></select></div>
-<div><div class="label">Player 4</div><select id="compareRarityMember4" onchange="drawCompareRarityChart()"><option value="">None</option></select></div>
+<div><div class="label">Scope</div><select id="compareRarityScope" onchange="this.dataset.userPicked='true';drawCompareRarityChart()"><option value="overall">Overall</option><option value="last30">Last 30 Days</option><option value="last90">Last 90 Days</option><option value="last5" selected>Last 5 Platinums</option><option value="last10">Last 10 Platinums</option><option value="last25">Last 25 Platinums</option></select></div>
+<div><div class="label">Player 1</div><select id="compareRarityMember1" onchange="this.dataset.userPicked='true';drawCompareRarityChart()"><option value="">None</option></select></div>
+<div><div class="label">Player 2</div><select id="compareRarityMember2" onchange="this.dataset.userPicked='true';drawCompareRarityChart()"><option value="">None</option></select></div>
+<div><div class="label">Player 3</div><select id="compareRarityMember3" onchange="this.dataset.userPicked='true';drawCompareRarityChart()"><option value="">None</option></select></div>
+<div><div class="label">Player 4</div><select id="compareRarityMember4" onchange="this.dataset.userPicked='true';drawCompareRarityChart()"><option value="">None</option></select></div>
 </div>
 <canvas height="300" id="compareRarityChart"></canvas>
 <div class="note">Each line shows that player’s running average platinum rarity for the selected scope.</div>
@@ -477,9 +480,9 @@
 <section class="view" id="rareHunterView"><div class="grid"><div class="card span-12"><h2 class="section-title">Rare Hunter Rankings · Last 90 Days</h2><div class="note" id="rareHunterSummary">No rare hunter data yet.</div><canvas height="260" id="rareHunterChart" style="margin-top:16px"></canvas><h3 style="margin-top:22px">Rankings</h3><div style="overflow-x:auto"><table><thead><tr><th>Rank</th><th>Player</th><th>Avg Rarity</th><th>Platinums</th><th>Details</th></tr></thead><tbody id="rareHunterRows"></tbody></table></div></div></div>
 </section>
 <section class="view" id="sinceLastUpdateView"><div class="grid"><div class="card span-12"><h2 class="section-title" id="activityRankingsTitle">Trophies Since Last Update</h2><div class="note" id="sinceLastUpdateSummary">No update data yet.</div><div class="form-grid" style="grid-template-columns:220px 220px;margin:14px 0">
-<div><div class="label">Period</div><select id="activityPeriod" onchange="renderSinceLastUpdateRankings()"><option value="weekly">Since Last Update</option><option value="last90">Last 90 Days</option></select></div>
+<div><div class="label">Period</div><select id="activityPeriod" onchange="renderSinceLastUpdateRankings()"><option value="weekly">Since Last Update</option><option value="last30">Last 30 Days</option><option value="last90">Last 90 Days</option></select></div>
 <div><div class="label">Sort By</div><select id="activitySort" onchange="renderSinceLastUpdateRankings()"><option value="score">Score</option><option value="gain">Total Trophies</option><option value="perDay">Trophies / Day</option><option value="avgRarity">Avg Platinum Rarity</option><option value="platinum">Platinums</option><option value="gold">Gold</option><option value="silver">Silver</option><option value="bronze">Bronze</option></select></div>
-</div><div style="overflow-x:auto;margin-top:16px"><table><thead><tr><th>Rank</th><th>Member</th><th>Bronze</th><th>Silver</th><th>Gold</th><th>Plat</th><th>Total</th><th>Score</th><th>Avg</th><th>/Day</th><th>Pen.</th><th>Range</th></tr></thead><tbody id="sinceLastUpdateRows"></tbody></table></div></div></div></section>
+</div><div style="overflow-x:auto;margin-top:16px"><table><thead><tr><th>Rank</th><th>Member</th><th>Bronze</th><th>Silver</th><th>Gold</th><th>Plat</th><th>Total</th><th>Score</th><th>Avg</th><th>🏆 Per Day</th><th>Pen.</th><th>Range</th></tr></thead><tbody id="sinceLastUpdateRows"></tbody></table></div></div></div></section>
 <section class="view" id="membersView"><div class="grid"><div class="card span-12"><h2 class="section-title">Members</h2><input class="search" id="memberSearch" oninput="renderMembers()" placeholder="Search PSN ID or country..."/><div class="members-grid" id="membersGrid"></div></div><div class="card span-12" id="memberProfilePanel"><div class="note">Select a member to view their profile.</div></div></div></section>
 <section class="view" id="listsView">
 <div class="grid">
@@ -1205,9 +1208,10 @@ function buildActivityRow(member,oldUpdate,latestUpdate,previousDate,latestDate,
 }
 
 function getActivityRankings(period='weekly'){
- if(period==='last90'){
+ if(period==='last90'||period==='last30'){
   const latestDate=getLatestUpdateDate();
-  const cutoff=new Date(Date.now()-90*24*60*60*1000);
+  const daysBack=period==='last30'?30:90;
+  const cutoff=new Date(Date.now()-daysBack*24*60*60*1000);
   if(!latestDate)return {period,latestDate:null,previousDate:null,rankings:[]};
 
   const rankings=activeMembers().map(m=>{
@@ -1251,10 +1255,10 @@ function renderSinceLastUpdateRankings(){
  const summary=document.getElementById('sinceLastUpdateSummary');
  const rows=document.getElementById('sinceLastUpdateRows');
 
- if(title)title.textContent=period==='last90'?'Activity Leaderboard · Last 90 Days':'Activity Leaderboard · Since Last Update';
+ if(title)title.textContent=period==='last90'?'Activity Leaderboard · Last 90 Days':period==='last30'?'Activity Leaderboard · Last 30 Days':'Activity Leaderboard · Since Last Update';
 
  if(!data.rankings.length){
-  if(summary)summary.textContent=period==='last90'?'No 90-day activity data available yet.':'Needs at least two weekly updates.';
+  if(summary)summary.textContent=period==='last90'?'No 90-day activity data available yet.':period==='last30'?'No 30-day activity data available yet.':'Needs at least two weekly updates.';
   if(rows)rows.innerHTML='<tr><td colspan="12" class="note">No comparison available yet.</td></tr>';
   return;
  }
@@ -1273,6 +1277,8 @@ function renderSinceLastUpdateRankings(){
  if(summary){
   if(period==='last90'){
    summary.innerHTML='Leaderboard from last 90 days.';
+  }else if(period==='last30'){
+   summary.innerHTML='Leaderboard from last 30 days.';
   }else{
    summary.innerHTML=`Leaderboard from last update: <strong>${formatDateEU(data.previousDate)}</strong> to <strong>${formatDateEU(data.latestDate)}</strong>.`;
   }
@@ -1431,7 +1437,7 @@ function renderLeaderboard(){
  document.getElementById('communityPerDay').textContent=lastPlat?lastPlat.game:'-';
  document.getElementById('rankChangeNote').textContent=lastPlat?`${formatDateEU(lastPlat.date)}`:'No platinums yet';
 
- document.getElementById('leaderboardHead').innerHTML='<tr><th>Rank</th><th>Member</th><th>Bronze</th><th>Silver</th><th>Gold</th><th>Plat</th><th>Score</th><th class="center">Avg<div class="small" style="display:flex;justify-content:center;gap:12px;text-transform:none;letter-spacing:0;margin-top:4px"><span>All</span><span>L5</span></div></th><th>/Day</th><th>Pen.</th></tr>';
+ document.getElementById('leaderboardHead').innerHTML='<tr><th>Rank</th><th>Member</th><th>Bronze</th><th>Silver</th><th>Gold</th><th>Plat</th><th>Score</th><th class="center">Avg<div class="small" style="display:flex;justify-content:center;gap:12px;text-transform:none;letter-spacing:0;margin-top:4px"><span>Overall</span><span>Last 5</span></div></th><th>🏆 Per Day</th><th>Pen.</th></tr>';
  document.getElementById('leaderboardBody').innerHTML=members.map((m,i)=>`<tr><td><div class="rank">${i+1}</div><div class="small center">${rankMovementFor(m.id,i+1,members)}</div></td><td><div class="player-line"><img class="avatar" src="${m.avatar||defaultAvatar(m.psn)}"><img class="flag" src="${getFlagUrl(m.country)}"><div><button class="link-button" onclick="goToMember('${m.id}')">${m.psn}</button></div></div></td><td class="bronze center">${format(m.stats.bronze)}</td><td class="silver center">${format(m.stats.silver)}</td><td class="gold center">${format(m.stats.gold)}</td><td class="platinum center">${format(m.stats.platinum)}</td><td class="center"><strong>${format(m.score)}</strong></td><td class="center">
 <div style="display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:nowrap">
  <div style="min-width:74px">${rarityBadge(m.avgRarity)}</div>
@@ -2093,10 +2099,27 @@ function drawCompareRarityChart(){
 
  const series=uniqueIds.map((id,seriesIndex)=>{
   const member=state.members.find(m=>m.id===id);
-  const plats=sortPlatinumsByDateAndOrder(
-   state.platinums.filter(p=>p.memberId===id&&(scope==='overall'||p.date.startsWith(scope))&&Number(p.rarity)>0),
+  let plats=sortPlatinumsByDateAndOrder(
+   state.platinums.filter(p=>p.memberId===id&&Number(p.rarity)>0),
    false
   );
+
+  if(scope==='last30'){
+   const cutoff=new Date(Date.now()-30*24*60*60*1000);
+   plats=plats.filter(p=>new Date(p.date)>=cutoff);
+  }else if(scope==='last90'){
+   const cutoff=new Date(Date.now()-90*24*60*60*1000);
+   plats=plats.filter(p=>new Date(p.date)>=cutoff);
+  }else if(scope==='last5'){
+   plats=plats.slice(-5);
+  }else if(scope==='last10'){
+   plats=plats.slice(-10);
+  }else if(scope==='last25'){
+   plats=plats.slice(-25);
+  }else if(scope!=='overall'){
+   plats=plats.filter(p=>p.date.startsWith(scope));
+  }
+
   const values=plats.map(p=>Number(p.rarity));
   const avgs=values.map((_,i)=>values.slice(0,i+1).reduce((a,b)=>a+b,0)/(i+1));
   return {id,name:member?.psn||'Unknown',plats,values,avgs,seriesIndex};
@@ -2362,19 +2385,31 @@ function renderSelects(){
   communityScope.value=[...communityScope.options].some(o=>o.value===cur)?cur:'overall';
  }
  const compareScope=document.getElementById('compareRarityScope');
- if(compareScope){
-  const cur=compareScope.value||'overall';
-  compareScope.innerHTML='<option value="overall">Overall</option>'+getYears().map(y=>`<option value="${y}">${y}</option>`).join('');
-  compareScope.value=[...compareScope.options].some(o=>o.value===cur)?cur:'overall';
- }
- for(let i=1;i<=4;i++){
-  const sel=document.getElementById(`compareRarityMember${i}`);
-  if(sel){
-   const cur=sel.value||'';
-   sel.innerHTML='<option value="">None</option>'+state.members.map(m=>`<option value="${m.id}">${m.psn}</option>`).join('');
-   sel.value=[...sel.options].some(o=>o.value===cur)?cur:'';
+  if(compareScope){
+   const cur=compareScope.dataset.userPicked==='true'?(compareScope.value||'last5'):'last5';
+   compareScope.innerHTML='<option value="overall">Overall</option><option value="last30">Last 30 Days</option><option value="last90">Last 90 Days</option><option value="last5">Last 5 Platinums</option><option value="last10">Last 10 Platinums</option><option value="last25">Last 25 Platinums</option>'+getYears().map(y=>`<option value="${y}">${y}</option>`).join('');
+   compareScope.value=[...compareScope.options].some(o=>o.value===cur)?cur:'last5';
   }
- }
+ const activeCompareMembers=activeMembers();
+  const randomCompareMembers=[...activeCompareMembers].sort(()=>Math.random()-0.5).slice(0,4);
+
+  for(let i=1;i<=4;i++){
+   const sel=document.getElementById(`compareRarityMember${i}`);
+   if(sel){
+    const cur=sel.dataset.userPicked==='true'?(sel.value||''):'';
+    sel.innerHTML='<option value="">None</option>'+state.members.map(m=>`<option value="${m.id}">${m.psn}</option>`).join('');
+
+    if(sel.dataset.userPicked==='true'){
+     sel.value=[...sel.options].some(o=>o.value===cur)?cur:'';
+    }else if(i<=4&&randomCompareMembers[i-1]){
+     sel.value=randomCompareMembers[i-1].id;
+    }else{
+     sel.value='';
+    }
+
+    sel.onchange=()=>{sel.dataset.userPicked='true';drawCompareRarityChart();};
+   }
+  }
  document.getElementById('platinumDate').value ||= today();
  document.getElementById('baselineYear').value ||= String(new Date().getFullYear());
  renderBaselineRows();
